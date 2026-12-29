@@ -64,6 +64,22 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Dynamic 3D Ken Burns Zoom Animation */
+    @keyframes kenBurnsZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .hero-dynamic-bg {
+      animation: kenBurnsZoom 14s ease-in-out infinite alternate;
+    }
+    /* Smooth Text Fade-Slide Animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide {
+      animation: fadeSlideUp 0.55s ease forwards;
+    }
     .glass-search {
       background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(10px);
@@ -108,7 +124,7 @@
   <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">29 December 2026</span></span>
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="setLanguage('en')" id="lang-en" class="font-bold text-gold hover:underline cursor-pointer">EN</button>
@@ -118,10 +134,10 @@
     </div>
   </div>
 
-  <!-- ==================== 2. 3D HERO BANNER ==================== -->
+  <!-- ==================== 2. 3D DYNAMIC HERO BANNER ==================== -->
   <header class="relative overflow-hidden bg-navy text-white" id="hero-banner">
-    <!-- Custom 3D Hero Background (.webp) -->
-    <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center transition-all duration-700"
+    <!-- Custom 3D Hero Background (.webp) with Ken Burns Zoom -->
+    <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center hero-dynamic-bg transition-all duration-1000"
          style="background-image: url('assets/images/hero-3d.webp');">
     </div>
     <!-- Subtle Atmospheric Gradient Overlay (keeps landmarks clear) -->
@@ -233,7 +249,7 @@
           <div class="w-9 h-9 rounded-full bg-red-50 border border-green-600 flex items-center justify-center text-red-600 font-extrabold text-xs">BD</div>
           <div class="leading-tight">
             <div class="text-xl font-extrabold tracking-tight"><span class="text-red-700">my</span><span class="text-green-700">Gov</span></div>
-            <div class="text-[10px] font-bn text-gray-600 -mt-1">এক ঠিকানায় সরকারি সেবা</div>
+            <div class="text-[10px] font-bn text-gray-600 -mt-1">এক ঠিকানায় সরকারি সেবা</div>
           </div>
         </a>
 
@@ -565,6 +581,16 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
+    // 1. Live Dynamic Date (Auto-updates daily)
+    function updateLiveDate(lang = 'en') {
+      const now = new Date();
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
+      const locale = lang === 'bn' ? 'bn-BD' : 'en-GB';
+      document.getElementById('current-date').innerText = now.toLocaleDateString(locale, options);
+    }
+    updateLiveDate('en');
+
+    // 2. Service Tabs Data
     const servicesData = {
       popular: [
         { icon: 'fa-circle-question', title: 'Ask Your Question', desc: 'Get quick answers to citizen queries' },
@@ -641,18 +667,59 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // Hero Banner Slider (starts with your custom hero-3d.webp)
-    const slides = [
-      'assets/images/hero-3d.webp',
-      'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=1800&q=80',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80',
-      'https://images.unsplash.com/photo-1546514355-7fdc90ccbd03?auto=format&fit=crop&w=1800&q=80'
+    // 3. Dynamic Auto-Sliding Hero Banner with Changing Titles
+    const heroSlides = [
+      {
+        bg: 'assets/images/hero-3d.webp',
+        subtitleEn: 'Welcome to',
+        titleEn: 'Bangladesh National Portal',
+        subtitleBn: 'স্বাগতম',
+        titleBn: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন'
+      },
+      {
+        bg: 'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=1800&q=80',
+        subtitleEn: 'Explore the Beauty of',
+        titleEn: 'Digital & Smart Bangladesh',
+        subtitleBn: 'ঘুরে দেখুন সুন্দর',
+        titleBn: 'ডিজিটাল ও স্মার্ট বাংলাদেশ'
+      },
+      {
+        bg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80',
+        subtitleEn: 'One Platform for',
+        titleEn: '600+ Government e-Services',
+        subtitleBn: 'এক ঠিকানায়',
+        titleBn: '৬০০+ সরকারি ই-সেবা'
+      },
+      {
+        bg: 'https://images.unsplash.com/photo-1546514355-7fdc90ccbd03?auto=format&fit=crop&w=1800&q=80',
+        subtitleEn: 'Heritage & Nature of',
+        titleEn: 'Incredible Bangladesh',
+        subtitleBn: 'ঐতিহ্য ও প্রকৃতির',
+        titleBn: 'অপরূপ বাংলাদেশ'
+      }
     ];
+
     let currentSlide = 0;
+    let currentLang = 'en';
+    let autoSlideTimer;
 
     function setSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      document.getElementById('hero-bg-layer').style.backgroundImage = `url('${slides[currentSlide]}')`;
+      currentSlide = (index + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[currentSlide];
+
+      document.getElementById('hero-bg-layer').style.backgroundImage = `url('${slide.bg}')`;
+
+      const subEl = document.getElementById('hero-subtitle');
+      const titleEl = document.getElementById('hero-title');
+      subEl.classList.remove('fade-slide');
+      titleEl.classList.remove('fade-slide');
+      void subEl.offsetWidth;
+
+      subEl.innerText = currentLang === 'bn' ? slide.subtitleBn : slide.subtitleEn;
+      titleEl.innerText = currentLang === 'bn' ? slide.titleBn : slide.titleEn;
+      subEl.classList.add('fade-slide');
+      titleEl.classList.add('fade-slide');
+
       document.querySelectorAll('.hero-dot').forEach((dot, i) => {
         if (i === currentSlide) {
           dot.classList.add('w-6', 'bg-gold');
@@ -663,8 +730,21 @@
         }
       });
     }
+
     function nextSlide() { setSlide(currentSlide + 1); }
     function prevSlide() { setSlide(currentSlide - 1); }
+
+    function startAutoSlide() {
+      autoSlideTimer = setInterval(nextSlide, 5000);
+    }
+    function stopAutoSlide() {
+      clearInterval(autoSlideTimer);
+    }
+
+    const heroBanner = document.getElementById('hero-banner');
+    heroBanner.addEventListener('mouseenter', stopAutoSlide);
+    heroBanner.addEventListener('mouseleave', startAutoSlide);
+    startAutoSlide();
 
     function scrollPromo(dir) {
       document.getElementById('promo-strip').scrollBy({ left: dir * 240, behavior: 'smooth' });
@@ -680,19 +760,18 @@
     }
 
     function setLanguage(lang) {
+      currentLang = lang;
       const enBtn = document.getElementById('lang-en');
       const bnBtn = document.getElementById('lang-bn');
       if (lang === 'bn') {
         bnBtn.classList.add('text-gold', 'font-bold');
         enBtn.classList.remove('text-gold', 'font-bold');
-        document.getElementById('hero-subtitle').innerText = 'স্বাগতম';
-        document.getElementById('hero-title').innerText = 'বাংলাদেশ জাতীয় তথ্য বাতায়ন';
       } else {
         enBtn.classList.add('text-gold', 'font-bold');
         bnBtn.classList.remove('text-gold', 'font-bold');
-        document.getElementById('hero-subtitle').innerText = 'Welcome to';
-        document.getElementById('hero-title').innerText = 'Bangladesh National Portal';
       }
+      updateLiveDate(lang);
+      setSlide(currentSlide);
     }
 
     function handleSearch(e) {
