@@ -56,79 +56,157 @@
       background-color: #F4EFE6;
       color: #1F2A44;
       font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
-      transition: max-width 0.35s ease, box-shadow 0.35s ease;
+      transition: max-width 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* Mobile Preview Mode on Desktop — Forces True Mobile Layout */
+    /* Hide Bottom App Nav on Desktop */
+    #mobile-bottom-nav {
+      display: none;
+    }
+
+    /* ==================== TRUE MOBILE APP PREVIEW MODE ==================== */
     body.mobile-preview {
       background-color: #0F172A !important;
-      max-width: 412px;
+      max-width: 412px !important;
       margin: 0 auto !important;
       min-height: 100vh;
       border-left: 8px solid #1E293B;
       border-right: 8px solid #1E293B;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
       overflow-x: hidden;
+      padding-bottom: 68px; /* Space for Fixed Bottom Nav */
     }
-    /* 1. Stats Bar: 2 columns on mobile */
-    body.mobile-preview #stats .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    /* Show App-Style Bottom Navigation Bar */
+    body.mobile-preview #mobile-bottom-nav {
+      display: flex !important;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 396px;
+      z-index: 60;
     }
-    body.mobile-preview #stats .stat-card:last-child {
-      grid-column: span 2 / span 2 !important;
+
+    /* Top Bar compact on Mobile Preview */
+    body.mobile-preview .top-util-date {
+      display: none !important;
     }
-    /* 2. Main Layout (Services + Sidebar): Stack vertically */
-    body.mobile-preview main .grid {
-      grid-template-columns: 1fr !important;
+
+    /* Hero section scaling */
+    body.mobile-preview #hero-title {
+      font-size: 1.9rem !important;
+      line-height: 1.2 !important;
     }
-    body.mobile-preview #services,
-    body.mobile-preview #portals {
-      grid-column: span 1 / span 1 !important;
+    body.mobile-preview #hero-subtitle {
+      font-size: 1.25rem !important;
     }
-    /* 3. Service Cards: 2 columns instead of 4 */
-    body.mobile-preview #service-cards-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 0.75rem !important;
+    body.mobile-preview header .pt-12 {
+      padding-top: 2rem !important;
+      padding-bottom: 3rem !important;
     }
-    body.mobile-preview #service-cards-grid a {
-      padding: 1rem 0.65rem !important;
-    }
-    /* 4. Emergency Numbers: clean 2 columns */
-    body.mobile-preview #emergency .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 0.5rem !important;
-    }
-    /* 5. Photo Gallery: 2 columns instead of 6 */
-    body.mobile-preview #gallery-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-    body.mobile-preview #gallery .flex-col {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-    }
-    /* 6. Footer: Stack vertically (1 column) */
-    body.mobile-preview footer .grid {
-      grid-template-columns: 1fr !important;
-      gap: 1.5rem !important;
-    }
-    /* 7. Heritage Strip & Images fit cleanly */
-    body.mobile-preview .bg-beige-light img {
-      width: 46% !important;
-    }
-    /* 8. Navbar: Show Mobile Menu button & hide desktop links */
+
+    /* Navbar: Hide desktop links, show Mobile Menu header */
     body.mobile-preview nav .hidden.md\:flex {
       display: none !important;
     }
     body.mobile-preview nav .md\:hidden {
       display: flex !important;
     }
-    /* 9. Hero Text sizing */
-    body.mobile-preview #hero-title {
-      font-size: 2rem !important;
-      line-height: 1.2 !important;
+
+    /* Stats Bar: Clean 2-column grid (no text overlapping!) */
+    body.mobile-preview #stats .grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.6rem !important;
     }
-    body.mobile-preview #hero-subtitle {
-      font-size: 1.35rem !important;
+    body.mobile-preview #stats .stat-card:last-child {
+      grid-column: span 2 / span 2 !important;
+    }
+    body.mobile-preview #stats .stat-card {
+      padding: 0.85rem 0.5rem !important;
+    }
+    body.mobile-preview #stats .stat-card:hover {
+      transform: translateY(-2px) scale(1.02) !important;
+    }
+
+    /* Main Content: Stack Services and Sidebar cleanly */
+    body.mobile-preview main .grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 1.25rem !important;
+    }
+    body.mobile-preview #services,
+    body.mobile-preview #portals {
+      grid-column: span 1 / span 1 !important;
+      padding: 1.25rem !important;
+    }
+    body.mobile-preview #services h2 {
+      font-size: 1.4rem !important;
+    }
+
+    /* Service Cards: Clean 2-column grid */
+    body.mobile-preview #service-cards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+    body.mobile-preview #service-cards-grid a {
+      padding: 1rem 0.6rem !important;
+    }
+
+    /* Emergency Numbers: Clean 2 columns */
+    body.mobile-preview #emergency .grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.6rem !important;
+    }
+
+    /* Photo Gallery: Clean 2 columns */
+    body.mobile-preview #gallery-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+    body.mobile-preview #gallery .flex-col {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+    }
+
+    /* Heritage Illustration */
+    body.mobile-preview .heritage-strip img {
+      width: 47% !important;
+    }
+
+    /* Footer: Stack into 1 clean column */
+    body.mobile-preview footer .grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 1.5rem !important;
+    }
+
+    /* Lift Back-to-Top button above Bottom Nav */
+    body.mobile-preview #back-to-top {
+      bottom: 78px !important;
+      right: calc(50% - 190px) !important;
+    }
+
+    /* Actual Phone Screens (< 768px) */
+    @media (max-width: 767px) {
+      #mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+      }
+      body {
+        padding-bottom: 68px;
+      }
+      #back-to-top {
+        bottom: 78px;
+      }
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -162,7 +240,7 @@
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .stat-card:hover {
-      transform: translateY(-6px) scale(1.09);
+      transform: translateY(-6px) scale(1.06);
       background: linear-gradient(135deg, #254278 0%, #1F2A44 100%);
       border-color: #C6A75E;
       box-shadow: 0 18px 30px -8px rgba(31, 42, 68, 0.55);
@@ -193,13 +271,13 @@
 </head>
 <body class="antialiased selection:bg-gold selection:text-navy">
 
-  <!-- ==================== 1. TOP UTILITY BAR (Desktop/Mobile Toggle + EN | বাংলা) ==================== -->
+  <!-- ==================== 1. TOP UTILITY BAR ==================== -->
   <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
+      <div class="top-util-date flex items-center gap-3">
         <span class="truncate"><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3">
         <!-- Desktop / Mobile View Switcher -->
         <div class="hidden sm:flex items-center bg-white/10 rounded-full p-0.5 border border-white/15">
           <button onclick="setViewMode('desktop')" id="view-desktop" title="Desktop View"
@@ -213,7 +291,7 @@
         </div>
 
         <!-- Language Switcher -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 ml-auto sm:ml-0">
           <button onclick="setLanguage('en')" id="lang-en" class="font-bold text-gold hover:underline cursor-pointer">EN</button>
           <span class="text-white/30">|</span>
           <button onclick="setLanguage('bn')" id="lang-bn" class="font-bn text-beige/80 hover:text-gold transition cursor-pointer">বাংলা</button>
@@ -229,16 +307,16 @@
     </div>
     <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(22,31,51,0.58) 0%, rgba(31,42,68,0.28) 50%, rgba(198,167,94,0.18) 100%);"></div>
 
-    <!-- Top Brand Logo Inside Hero (Using assets/images/bd-logo.webp) -->
+    <!-- Top Brand Logo Inside Hero -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
           <img src="assets/images/bd-logo.webp" alt="Government of the People's Republic of Bangladesh"
                class="w-full h-full object-contain rounded-full" />
         </div>
         <div>
-          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition drop-shadow">Bangladesh National Portal</h2>
-          <p class="text-[11px] font-bn text-beige/95 -mt-0.5 drop-shadow">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+          <h2 class="text-base sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition drop-shadow leading-tight">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/95 drop-shadow">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
         </div>
       </a>
     </div>
@@ -252,20 +330,20 @@
       <p class="font-bn text-white/95 text-base sm:text-lg mt-2 tracking-wide drop-shadow">গণপ্রজাতন্ত্রী বাংলাদেশ</p>
 
       <!-- Frosted Glass Search Bar -->
-      <form onsubmit="handleSearch(event)" class="mt-8 max-w-xl mx-auto">
+      <form onsubmit="handleSearch(event)" class="mt-7 max-w-xl mx-auto">
         <div class="glass-search rounded-full p-1.5 flex items-center shadow-2xl">
-          <i class="fa-solid fa-magnifying-glass text-white/85 ml-4 mr-2"></i>
+          <i class="fa-solid fa-magnifying-glass text-white/85 ml-3.5 mr-2"></i>
           <input id="search-input" type="text" placeholder="Search services, portals, forms..."
-                 class="w-full bg-transparent text-white placeholder-white/85 text-sm sm:text-base focus:outline-none py-2 pr-3" />
+                 class="w-full bg-transparent text-white placeholder-white/85 text-sm sm:text-base focus:outline-none py-2 pr-2" />
           <button type="submit"
-                  class="bg-gold hover:bg-gold-light text-navy font-bold px-5 py-2.5 rounded-full transition flex items-center justify-center shadow-md cursor-pointer">
+                  class="bg-gold hover:bg-gold-light text-navy font-bold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition flex items-center justify-center shadow-md cursor-pointer">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
         </div>
       </form>
 
       <!-- Slider Dots -->
-      <div class="mt-8 flex items-center justify-center gap-2.5">
+      <div class="mt-7 flex items-center justify-center gap-2.5">
         <button onclick="setSlide(0)" class="hero-dot w-6 h-2 rounded-full bg-gold transition-all cursor-pointer"></button>
         <button onclick="setSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all cursor-pointer"></button>
         <button onclick="setSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all cursor-pointer"></button>
@@ -275,19 +353,19 @@
 
     <!-- Hero Slider Arrows -->
     <button onclick="prevSlide()" aria-label="Previous slide"
-            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-gold hover:text-navy text-white border border-white/35 backdrop-blur flex items-center justify-center transition cursor-pointer">
-      <i class="fa-solid fa-chevron-left"></i>
+            class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-gold hover:text-navy text-white border border-white/35 backdrop-blur flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
     </button>
     <button onclick="nextSlide()" aria-label="Next slide"
-            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-gold hover:text-navy text-white border border-white/35 backdrop-blur flex items-center justify-center transition cursor-pointer">
-      <i class="fa-solid fa-chevron-right"></i>
+            class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-gold hover:text-navy text-white border border-white/35 backdrop-blur flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
     </button>
   </header>
 
-  <!-- ==================== 3. COLORFUL INTERACTIVE NAVBAR (ALL PAGES LINKED) ==================== -->
+  <!-- ==================== 3. STICKY NAVBAR ==================== -->
   <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-14">
+      <div class="flex items-center justify-between h-13 sm:h-14 py-1">
         <div class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
           <a href="index.html" title="Home"
              class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap flex items-center justify-center">
@@ -304,31 +382,32 @@
           <a href="#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
         </div>
 
-        <div class="md:hidden flex items-center justify-between w-full">
-          <span class="text-gold font-bold text-sm tracking-wide">Menu</span>
-          <button onclick="toggleMobileMenu()" class="text-white hover:text-gold p-2 focus:outline-none">
+        <div class="md:hidden flex items-center justify-between w-full px-1">
+          <span class="text-gold font-bold text-sm tracking-wide flex items-center gap-2">
+            <i class="fa-solid fa-compass"></i> Quick Navigation
+          </span>
+          <button onclick="toggleMobileMenu()" class="text-white hover:text-gold p-2 focus:outline-none cursor-pointer">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
       </div>
 
-      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
-        <a href="index.html" class="block px-4 py-2 rounded-lg bg-gold text-navy font-bold text-sm"><i class="fa-solid fa-house mr-1.5"></i> Home</a>
-        <a href="about-bangladesh.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">About Bangladesh</a>
-        <a href="e-services.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">e-Services</a>
-        <a href="service-sectors.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Service Sectors</a>
-        <a href="trade-business.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Trade &amp; Business</a>
-        <a href="trade-business.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Foreign Investment</a>
-        <a href="gallery.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Photo Gallery</a>
-        <a href="#footer" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Law &amp; Policy</a>
-        <a href="national-portal.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">National Portal</a>
-        <a href="bangla-ai-tools.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Bangla AI Tools</a>
-        <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Office Creation Application Form</a>
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 space-y-1 border-t border-white/10">
+        <a href="index.html" class="block px-4 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm"><i class="fa-solid fa-house mr-2"></i> Home</a>
+        <a href="about-bangladesh.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-flag mr-2 text-gold w-4"></i> About Bangladesh</a>
+        <a href="e-services.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-globe mr-2 text-gold w-4"></i> e-Services</a>
+        <a href="service-sectors.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-layer-group mr-2 text-gold w-4"></i> Service Sectors</a>
+        <a href="trade-business.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-briefcase mr-2 text-gold w-4"></i> Trade &amp; Business</a>
+        <a href="gallery.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-images mr-2 text-gold w-4"></i> Photo Gallery</a>
+        <a href="national-portal.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-landmark mr-2 text-gold w-4"></i> National Portal</a>
+        <a href="bangla-ai-tools.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-robot mr-2 text-gold w-4"></i> Bangla AI Tools</a>
+        <a href="#footer" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-scale-balanced mr-2 text-gold w-4"></i> Law &amp; Policy</a>
       </div>
     </div>
   </nav>
 
-  <!-- ==================== 4. QUICK PROMO BANNER STRIP (ALL 7 CARDS UPDATED) ==================== -->
+  <!-- ==================== 4. QUICK PROMO BANNER STRIP ==================== -->
   <section class="bg-navy-dark py-4 border-b border-gold/30 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center">
       <button onclick="scrollPromo(-1)" aria-label="Scroll left"
@@ -336,45 +415,36 @@
         <i class="fa-solid fa-chevron-left text-xs"></i>
       </button>
 
-      <div id="promo-strip" class="flex gap-3.5 overflow-x-auto no-scrollbar scroll-smooth w-full sm:px-8 py-1">
-        <!-- 1. myGov -->
-        <a href="mygov.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
+      <div id="promo-strip" class="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth w-full sm:px-8 py-1 snap-x">
+        <a href="mygov.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
           <div class="w-9 h-9 rounded-full bg-emerald-50 border border-[#006A4E] flex items-center justify-center text-[#D62728] font-extrabold text-xs">BD</div>
           <div class="leading-tight">
             <div class="text-xl font-extrabold tracking-tight"><span class="text-[#C62828]">my</span><span class="text-[#006A4E]">Gov</span></div>
             <div class="text-[10px] font-bn text-gray-600 -mt-1">এক ঠিকানায় সরকারি সেবা</div>
           </div>
         </a>
-
-        <!-- 2. ৫০০০+ সার্কুলার -->
-        <a href="circulars.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#1B5E3F] to-[#234E3C] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
+        <a href="circulars.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-gradient-to-br from-[#1B5E3F] to-[#234E3C] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-lg font-bold leading-none">৫০০০+ সার্কুলার</div>
             <div class="font-bn text-[11px] text-beige/90 mt-1.5">দেখতে ক্লিক করুন →</div>
           </div>
           <i class="fa-solid fa-folder-open text-2xl text-gold-light/90"></i>
         </a>
-
-        <!-- 3. মোবাইল অ্যাপস -->
-        <a href="mobile-apps.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#3A285B] to-[#2A2048] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
+        <a href="mobile-apps.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-gradient-to-br from-[#3A285B] to-[#2A2048] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none">মোবাইল অ্যাপস</div>
             <div class="font-bn text-[11px] text-beige/85 mt-1.5">ডাউনলোড করুন</div>
           </div>
           <i class="fa-solid fa-mobile-screen-button text-2xl text-gold-light"></i>
         </a>
-
-        <!-- 4. ৬০০+ ই-সেবা (e-services1.html) -->
-        <a href="e-services1.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#164E63] to-[#1D3E53] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
+        <a href="e-services1.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-gradient-to-br from-[#164E63] to-[#1D3E53] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-lg font-bold leading-none">৬০০+ ই-সেবা</div>
             <div class="font-bn text-[11px] text-beige/90 mt-1.5">সেবা নিতে ক্লিক করুন</div>
           </div>
           <i class="fa-solid fa-layer-group text-2xl text-gold-light/90"></i>
         </a>
-
-        <!-- 5. তথ্য ও সেবা 333 -->
-        <a href="call-center-333.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
+        <a href="call-center-333.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
           <div class="w-10 h-10 rounded-full border-2 border-[#4B2E83] flex items-center justify-center text-[#4B2E83] font-bold text-sm">
             <i class="fa-solid fa-phone-volume"></i>
           </div>
@@ -383,18 +453,14 @@
             <div class="text-2xl font-extrabold text-[#4B2E83] -mt-1">333</div>
           </div>
         </a>
-
-        <!-- 6. ঐতিহ্য ও সংস্কৃতি -->
-        <a href="heritage-culture.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#F4EFE6] to-[#E8DCC8] border border-gold/70 p-3 flex items-center justify-between text-navy shadow">
+        <a href="heritage-culture.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-gradient-to-br from-[#F4EFE6] to-[#E8DCC8] border border-gold/70 p-3 flex items-center justify-between text-navy shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none text-navy">ঐতিহ্য ও সংস্কৃতি</div>
             <div class="font-bn text-[11px] text-navy/80 mt-1.5">বাংলাদেশ এক্সপ্লোর করুন</div>
           </div>
           <i class="fa-solid fa-landmark-dome text-2xl text-[#8B6B2E]"></i>
         </a>
-
-        <!-- 7. ই-পাসপোর্ট নবায়ন -->
-        <a href="national-portal-services.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#0E4F37] to-[#0B3B29] border border-gold/50 p-3.5 flex items-center justify-between text-white shadow">
+        <a href="national-portal-services.html" class="promo-card snap-start min-w-[200px] shrink-0 h-[76px] rounded-xl bg-gradient-to-br from-[#0E4F37] to-[#0B3B29] border border-gold/50 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none">ই-পাসপোর্ট নবায়ন</div>
             <div class="text-[10px] text-gold-light mt-1.5 tracking-wide">Renew Your Passport</div>
@@ -411,8 +477,8 @@
   </section>
 
   <!-- ==================== 5. INTERACTIVE STATS COUNTER BAR ==================== -->
-  <section id="stats" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 bg-navy p-2.5 rounded-2xl shadow-xl border border-gold/40">
+  <section id="stats" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 bg-navy p-3 rounded-2xl shadow-xl border border-gold/40">
       <div class="stat-card bg-navy-dark/70 border border-white/10 rounded-xl py-3.5 px-2 text-center cursor-pointer">
         <i class="stat-icon fa-solid fa-landmark text-gold text-xl mb-1.5 transition-transform"></i>
         <div class="text-white text-xl font-extrabold leading-none">57</div>
@@ -452,10 +518,10 @@
   </section>
 
   <!-- ==================== 6. MAIN CONTENT: SERVICES + SIDEBAR ==================== -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT COLUMN (Government Services with See More / See Less) -->
+      <!-- LEFT COLUMN -->
       <section id="services" class="lg:col-span-9 bg-white rounded-2xl shadow-lg border border-beige p-5 sm:p-8">
         <div class="text-center mb-6">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">GOVERNMENT SERVICES</h2>
@@ -463,14 +529,14 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
-          <button onclick="switchServiceTab('popular', this)" class="svc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white shadow transition cursor-pointer">Popular Services</button>
-          <button onclick="switchServiceTab('new', this)" class="svc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">New Services</button>
-          <button onclick="switchServiceTab('mobile', this)" class="svc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">Mobile Services</button>
-          <button onclick="switchServiceTab('office', this)" class="svc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">Office Services</button>
-          <button onclick="switchServiceTab('all', this)" class="svc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">All e-Services</button>
+          <button onclick="switchServiceTab('popular', this)" class="svc-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white shadow transition cursor-pointer">Popular</button>
+          <button onclick="switchServiceTab('new', this)" class="svc-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">New</button>
+          <button onclick="switchServiceTab('mobile', this)" class="svc-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">Mobile</button>
+          <button onclick="switchServiceTab('office', this)" class="svc-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">Office</button>
+          <button onclick="switchServiceTab('all', this)" class="svc-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">All e-Services</button>
         </div>
 
-        <div id="service-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="service-cards-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
         <!-- See More / See Less Toggle Button -->
         <div class="text-center mt-8">
@@ -518,43 +584,43 @@
           <h3 class="text-sm font-bold tracking-wide text-gold mb-4 flex items-center gap-2">
             <i class="fa-solid fa-phone-volume"></i> Emergency Numbers
           </h3>
-          <div class="grid grid-cols-2 gap-3.5 text-xs">
-            <a href="call-center-333.html" class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <a href="call-center-333.html" class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-white text-navy flex items-center justify-center shrink-0"><i class="fa-solid fa-headset"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">333</div>
                 <div class="text-[10px] text-beige/80">Gov Info</div>
               </div>
             </a>
-            <div class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-medical"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">999</div>
                 <div class="text-[10px] text-beige/80">Emergency</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-orange-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-fire-flame-curved"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">102</div>
                 <div class="text-[10px] text-beige/80">Fire Service</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-car"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">16107</div>
                 <div class="text-[10px] text-beige/80">BRTA</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-gold text-navy flex items-center justify-center shrink-0"><i class="fa-solid fa-scale-balanced"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">103</div>
                 <div class="text-[10px] text-beige/80">Court</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 bg-white/5 p-2 rounded-xl hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl hover:bg-white/10 transition">
               <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-heart"></i></div>
               <div>
                 <div class="font-extrabold text-sm leading-none">109</div>
@@ -568,9 +634,9 @@
   </main>
 
   <!-- ==================== 7. EXPLORE BANGLADESH — PHOTO & VIDEO GALLERY ==================== -->
-  <section id="gallery" class="bg-navy py-12 mt-6 border-y-4 border-gold/70">
+  <section id="gallery" class="bg-navy py-10 mt-5 border-y-4 border-gold/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-serif font-bold text-gold tracking-wide uppercase">
             Explore Bangladesh — Photo Gallery
@@ -583,42 +649,42 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="gallery-grid">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5" id="gallery-grid">
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 1.webp" alt="Nafakhum Falls" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Nafakhum Falls</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Nafakhum Falls</div>
         </a>
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 2.webp" alt="Golden Harvest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Golden Harvest</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Golden Harvest</div>
         </a>
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 3.webp" alt="Winter Morning" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Winter Morning</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Winter Morning</div>
         </a>
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 4.webp" alt="Cox's Bazar Beach" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Cox's Bazar Beach</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Cox's Bazar Beach</div>
         </a>
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 5.webp" alt="Nouka Baich" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Nouka Baich</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Nouka Baich</div>
         </a>
         <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 6.webp" alt="Sundarbans Forest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Sundarbans Forest</div>
+          <div class="p-2 text-center text-xs font-bold text-navy">Sundarbans Forest</div>
         </a>
       </div>
 
@@ -648,8 +714,8 @@
     </div>
   </section>
 
-  <!-- ==================== 8. HERITAGE ILLUSTRATION STRIP (.webp) ==================== -->
-  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden">
+  <!-- ==================== 8. HERITAGE ILLUSTRATION STRIP ==================== -->
+  <div class="heritage-strip bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
       <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
            class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
@@ -659,9 +725,9 @@
   </div>
 
   <!-- ==================== 9. FOOTER ==================== -->
-  <footer id="footer" class="bg-navy text-beige pt-12 pb-6">
+  <footer id="footer" class="bg-navy text-beige pt-10 pb-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
         <div>
           <h4 class="text-gold font-bold text-sm mb-3">About National Portal</h4>
           <p class="text-xs text-beige/80 leading-relaxed">
@@ -710,8 +776,34 @@
     </div>
   </footer>
 
+  <!-- ==================== 10. NATIVE APP-STYLE MOBILE BOTTOM NAV BAR ==================== -->
+  <div id="mobile-bottom-nav" class="bg-navy-dark/95 backdrop-blur-md border-t border-gold/40 items-center justify-around px-2 py-2 shadow-2xl">
+    <a href="#hero-banner" class="flex flex-col items-center text-gold text-[10px] font-bold gap-0.5">
+      <i class="fa-solid fa-house text-base"></i>
+      <span>Home</span>
+    </a>
+    <a href="#services" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition">
+      <i class="fa-solid fa-grid-2 text-base fa-layer-group"></i>
+      <span>Services</span>
+    </a>
+    <a href="#emergency" class="flex flex-col items-center text-rose-400 hover:text-rose-300 text-[10px] font-medium gap-0.5 transition">
+      <div class="w-9 h-9 -mt-5 rounded-full bg-red-600 text-white border-2 border-gold flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-phone-volume text-sm"></i>
+      </div>
+      <span class="text-beige">999</span>
+    </a>
+    <a href="#gallery" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition">
+      <i class="fa-solid fa-images text-base"></i>
+      <span>Gallery</span>
+    </a>
+    <button onclick="toggleMobileMenu(); window.scrollTo({top: 320, behavior: 'smooth'});" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition cursor-pointer">
+      <i class="fa-solid fa-bars text-base"></i>
+      <span>Menu</span>
+    </button>
+  </div>
+
   <!-- Back to Top Button -->
-  <button onclick="window.scrollTo({top:0, behavior:'smooth'})"
+  <button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})"
           class="fixed bottom-5 right-5 z-50 w-10 h-10 rounded-full bg-gold hover:bg-gold-light text-navy shadow-xl flex items-center justify-center transition cursor-pointer"
           title="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
@@ -719,24 +811,35 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // 0. Desktop / Mobile View Switcher
+    // 0. Desktop / Mobile View Switcher (Saves choice across pages!)
     function setViewMode(mode) {
       const deskBtn = document.getElementById('view-desktop');
       const mobBtn = document.getElementById('view-mobile');
 
       if (mode === 'mobile') {
         document.body.classList.add('mobile-preview');
-        mobBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
-        mobBtn.classList.remove('text-beige', 'font-semibold');
-        deskBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
-        deskBtn.classList.add('text-beige', 'font-semibold');
+        if (mobBtn && deskBtn) {
+          mobBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+          mobBtn.classList.remove('text-beige', 'font-semibold');
+          deskBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+          deskBtn.classList.add('text-beige', 'font-semibold');
+        }
+        localStorage.setItem('portalViewMode', 'mobile');
       } else {
         document.body.classList.remove('mobile-preview');
-        deskBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
-        deskBtn.classList.remove('text-beige', 'font-semibold');
-        mobBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
-        mobBtn.classList.add('text-beige', 'font-semibold');
+        if (mobBtn && deskBtn) {
+          deskBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+          deskBtn.classList.remove('text-beige', 'font-semibold');
+          mobBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+          mobBtn.classList.add('text-beige', 'font-semibold');
+        }
+        localStorage.setItem('portalViewMode', 'desktop');
       }
+    }
+
+    // Apply saved view mode on load
+    if (localStorage.getItem('portalViewMode') === 'mobile') {
+      setViewMode('mobile');
     }
 
     // 1. Live Dynamic Date
@@ -748,7 +851,7 @@
     }
     updateLiveDate('en');
 
-    // 2. Service Tabs Data + Extra Services for See More / See Less
+    // 2. Service Tabs Data
     const servicesData = {
       popular: [
         { icon: 'fa-circle-question', title: 'Ask Your Question', desc: 'Get quick answers to citizen queries' },
@@ -759,7 +862,6 @@
         { icon: 'fa-user-tie', title: 'Recruitment', desc: 'Government job circulars & results' },
         { icon: 'fa-passport', title: 'Passport & Visa', desc: 'e-Passport, visa & immigration' },
         { icon: 'fa-graduation-cap', title: 'Education', desc: 'Admissions, scholarships & results' },
-        // Hidden initially (shown on "See More Services")
         { icon: 'fa-id-card', title: 'Smart NID Portal', desc: 'Download or correct NID card online' },
         { icon: 'fa-landmark', title: 'e-Mutation', desc: 'Online land mutation & tracking' },
         { icon: 'fa-stethoscope', title: 'Telemedicine 16263', desc: '24/7 digital health consultation' },
@@ -814,12 +916,12 @@
       const visibleItems = showAllServices ? items : items.slice(0, 8);
 
       grid.innerHTML = visibleItems.map(item => `
-        <a href="e-services.html" class="group border border-beige rounded-2xl p-5 text-center bg-white hover:border-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center">
-          <div class="w-12 h-12 rounded-xl bg-beige-light text-navy group-hover:bg-navy group-hover:text-gold flex items-center justify-center text-xl mb-3 transition-colors">
+        <a href="e-services.html" class="group border border-beige rounded-2xl p-4 sm:p-5 text-center bg-white hover:border-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-beige-light text-navy group-hover:bg-navy group-hover:text-gold flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 transition-colors">
             <i class="fa-solid ${item.icon}"></i>
           </div>
-          <h3 class="font-bold text-sm text-navy group-hover:text-gold-dark transition">${item.title}</h3>
-          <p class="text-[11px] text-gray-500 mt-1 leading-snug">${item.desc}</p>
+          <h3 class="font-bold text-xs sm:text-sm text-navy group-hover:text-gold-dark transition leading-tight">${item.title}</h3>
+          <p class="text-[10px] sm:text-[11px] text-gray-500 mt-1 leading-snug">${item.desc}</p>
         </a>
       `).join('');
 
@@ -908,7 +1010,7 @@
     startAutoSlide();
 
     function scrollPromo(dir) {
-      document.getElementById('promo-strip').scrollBy({ left: dir * 240, behavior: 'smooth' });
+      document.getElementById('promo-strip').scrollBy({ left: dir * 220, behavior: 'smooth' });
     }
 
     // 4. Photo & Video Gallery Toggle
