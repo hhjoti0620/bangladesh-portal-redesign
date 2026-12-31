@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All e-Services — Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .svc-card {
+      transition: all 0.22s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-4px);
+      border-color: #C6A75E;
+      box-shadow: 0 12px 24px -8px rgba(31, 42, 68, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.png" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">e-Services</a>
+        <a href="index.html#portals" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="index.html#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="index.html#portals" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT: ALL E-SERVICES -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <section class="bg-white rounded-2xl shadow-lg border border-beige p-5 sm:p-8">
+      
+      <!-- Header + Tabs -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-beige mb-7">
+        <div>
+          <div class="text-xs text-gold-dark font-semibold uppercase tracking-widest mb-1">
+            <a href="index.html" class="hover:underline">Home</a> <span class="mx-1.5 text-gray-400">/</span> e-Services
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">ALL E-SERVICES</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchTab('all', this)" class="esvc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow transition cursor-pointer">ALL E-SERVICES</button>
+          <button onclick="switchTab('mobile', this)" class="esvc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">MOBILE</button>
+          <button onclick="switchTab('office', this)" class="esvc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-navy hover:bg-gold/30 transition cursor-pointer">SERVICES BY OFFICE</button>
+        </div>
+      </div>
+
+      <!-- Services Grid (No Broken White Images — Clean Colored Icon Badges) -->
+      <div id="esvc-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+
+      <!-- See More / See Less Button -->
+      <div class="text-center mt-10">
+        <button id="toggle-btn" onclick="toggleMore()"
+                class="px-8 py-2.5 rounded-full border-2 border-gold text-navy font-bold text-sm hover:bg-gold hover:text-navy transition shadow-sm cursor-pointer inline-flex items-center gap-2">
+          <span>See More Services</span>
+          <i id="toggle-icon" class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HERITAGE ILLUSTRATION STRIP -->
+  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
+      <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
+           class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
+      <img src="assets/images/footer-monument.webp" alt="National Martyrs Memorial of Bangladesh"
+           class="w-44 sm:w-72 lg:w-80 h-auto object-contain -mb-1 select-none pointer-events-none" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left text-[11px] text-beige/80">
+        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+      </div>
+      <div class="bg-white rounded-xl px-3 py-1.5 shadow inline-block">
+        <img src="assets/images/partners-logos.webp" alt="a2i, Cabinet Division, ICT Division, UNDP"
+             class="h-10 sm:h-12 w-auto object-contain" />
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    // Category icon & color mapping (replaces broken white images)
+    const iconMap = {
+      'Online Application': { icon: 'fa-file-signature', bg: 'bg-blue-50 text-blue-700' },
+      'Utility Bills': { icon: 'fa-file-invoice-dollar', bg: 'bg-amber-50 text-amber-700' },
+      'Union Digital Center': { icon: 'fa-laptop-code', bg: 'bg-emerald-50 text-emerald-700' },
+      'Tourist Police Rajshahi zone': { icon: 'fa-shield-halved', bg: 'bg-indigo-50 text-indigo-700' },
+      'Ask Your Question': { icon: 'fa-circle-question', bg: 'bg-sky-50 text-sky-700' },
+      'Finance and Trade': { icon: 'fa-chart-line', bg: 'bg-teal-50 text-teal-700' },
+      'Agriculture, Fisheries and Animal Services': { icon: 'fa-seedling', bg: 'bg-green-50 text-green-700' },
+      'Fisheries and Livestock': { icon: 'fa-fish', bg: 'bg-cyan-50 text-cyan-700' },
+      'Income Tax': { icon: 'fa-receipt', bg: 'bg-lime-50 text-lime-700' },
+      'Vehicle Services': { icon: 'fa-car-side', bg: 'bg-orange-50 text-orange-700' },
+      'Data Repository': { icon: 'fa-database', bg: 'bg-slate-100 text-slate-700' },
+      'Education': { icon: 'fa-graduation-cap', bg: 'bg-violet-50 text-violet-700' },
+      'Education Boards': { icon: 'fa-school', bg: 'bg-purple-50 text-purple-700' },
+      'Online Registration': { icon: 'fa-id-card', bg: 'bg-rose-50 text-rose-700' },
+      'Forms': { icon: 'fa-folder-open', bg: 'bg-yellow-50 text-yellow-700' },
+      'Ticket Booking & Purchase': { icon: 'fa-train', bg: 'bg-emerald-50 text-emerald-800' },
+      'Recruitment': { icon: 'fa-user-tie', bg: 'bg-navy/10 text-navy' },
+      'Exam Results': { icon: 'fa-square-poll-vertical', bg: 'bg-fuchsia-50 text-fuchsia-700' },
+      'Passport & Visa': { icon: 'fa-passport', bg: 'bg-emerald-50 text-emerald-900' },
+      'Health Services': { icon: 'fa-stethoscope', bg: 'bg-red-50 text-red-700' },
+      'Treasury and Invoice Identification': { icon: 'fa-money-check-dollar', bg: 'bg-amber-50 text-amber-800' }
+    };
+
+    const data = {
+      all: [
+        'Online Application', 'Utility Bills', 'Union Digital Center', 'Tourist Police Rajshahi zone',
+        'Ask Your Question', 'Finance and Trade', 'Agriculture, Fisheries and Animal Services', 'Income Tax',
+        'Vehicle Services', 'Data Repository', 'Education', 'Online Registration',
+        'Education Boards', 'Forms', 'Ticket Booking & Purchase', 'Recruitment',
+        'Exam Results', 'Passport & Visa', 'Health Services', 'Treasury and Invoice Identification',
+        'Fisheries and Livestock', 'Online Application', 'Utility Bills', 'Education Boards'
+      ],
+      mobile: [
+        'Ask Your Question', 'Union Digital Center', 'Utility Bills', 'Agriculture, Fisheries and Animal Services',
+        'Health Services', 'Ticket Booking & Purchase', 'Exam Results', 'Passport & Visa'
+      ],
+      office: [
+        'Online Application', 'Data Repository', 'Finance and Trade', 'Income Tax',
+        'Forms', 'Recruitment', 'Treasury and Invoice Identification', 'Education Boards',
+        'Vehicle Services', 'Fisheries and Livestock', 'Tourist Police Rajshahi zone', 'Online Registration'
+      ]
+    };
+
+    let currentTab = 'all';
+    let expanded = false;
+
+    function renderGrid() {
+      const grid = document.getElementById('esvc-grid');
+      const btn = document.getElementById('toggle-btn');
+      const list = data[currentTab] || data.all;
+      const limit = expanded ? list.length : 12;
+      const visible = list.slice(0, limit);
+
+      grid.innerHTML = visible.map(title => {
+        const meta = iconMap[title] || { icon: 'fa-globe', bg: 'bg-beige-light text-navy' };
+        return `
+          <a href="#" class="svc-card bg-white border border-beige rounded-2xl p-4 flex flex-col items-center justify-center text-center min-h-[135px] group">
+            <div class="w-12 h-12 rounded-xl ${meta.bg} flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform shadow-sm">
+              <i class="fa-solid ${meta.icon}"></i>
+            </div>
+            <span class="text-xs font-bold text-navy leading-snug group-hover:text-gold-dark transition">${title}</span>
+          </a>
+        `;
+      }).join('');
+
+      if (list.length <= 12) {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        btn.querySelector('span').innerText = expanded ? 'See Less' : 'See More Services';
+        document.getElementById('toggle-icon').className = expanded
+          ? 'fa-solid fa-chevron-up text-xs'
+          : 'fa-solid fa-chevron-down text-xs';
+      }
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      expanded = false;
+      document.querySelectorAll('.esvc-tab').forEach(b => {
+        b.classList.remove('bg-navy', 'text-white', 'font-bold', 'shadow');
+        b.classList.add('bg-beige-light', 'text-navy', 'font-semibold');
+      });
+      btn.classList.add('bg-navy', 'text-white', 'font-bold', 'shadow');
+      btn.classList.remove('bg-beige-light', 'text-navy', 'font-semibold');
+      renderGrid();
+    }
+
+    function toggleMore() {
+      expanded = !expanded;
+      renderGrid();
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
