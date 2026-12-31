@@ -49,10 +49,14 @@
   </script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: #F4EFE6;
       color: #1F2A44;
       font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+      transition: max-width 0.3s ease, box-shadow 0.3s ease;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -70,44 +74,133 @@
       color: #1F2A44;
       padding-left: 14px;
     }
+
+    /* Hide Bottom App Nav on Desktop */
+    #mobile-bottom-nav {
+      display: none;
+    }
+
+    /* ==================== TRUE MOBILE APP PREVIEW MODE ==================== */
+    body.mobile-preview {
+      background-color: #0F172A !important;
+      max-width: 412px !important;
+      margin: 0 auto !important;
+      min-height: 100vh;
+      border-left: 8px solid #1E293B;
+      border-right: 8px solid #1E293B;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      overflow-x: hidden;
+      padding-bottom: 72px;
+    }
+    body.mobile-preview #mobile-bottom-nav {
+      display: flex !important;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 396px;
+      z-index: 60;
+    }
+    body.mobile-preview .top-util-date {
+      display: none !important;
+    }
+    body.mobile-preview nav #desktop-nav-links {
+      display: none !important;
+    }
+    body.mobile-preview nav #mobile-nav-header {
+      display: flex !important;
+      width: 100% !important;
+    }
+    body.mobile-preview #mobile-menu {
+      display: block !important;
+      width: 100% !important;
+    }
+    body.mobile-preview #mobile-menu.hidden {
+      display: none !important;
+    }
+    body.mobile-preview #sectors-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.25rem !important;
+    }
+    body.mobile-preview main {
+      padding: 1rem !important;
+    }
+    body.mobile-preview main section {
+      padding: 1.25rem !important;
+    }
+    body.mobile-preview .heritage-strip img {
+      width: 47% !important;
+    }
+    body.mobile-preview footer .flex-col {
+      flex-direction: column !important;
+      text-align: center !important;
+    }
+
+    /* Actual Phone Screens (< 768px) */
+    @media (max-width: 767px) {
+      #mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+      }
+      body {
+        padding-bottom: 72px;
+      }
+    }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
   <!-- TOP UTILITY BAR -->
   <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <div class="top-util-date flex items-center gap-3">
         <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="index.html" class="text-gold hover:underline font-semibold">
+      <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3">
+        <!-- Desktop / Mobile View Switcher -->
+        <div class="hidden sm:flex items-center bg-white/10 rounded-full p-0.5 border border-white/15">
+          <button onclick="setViewMode('desktop')" id="view-desktop" title="Desktop View"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold text-navy transition cursor-pointer">
+            <i class="fa-solid fa-desktop mr-1"></i>Desktop
+          </button>
+          <button onclick="setViewMode('mobile')" id="view-mobile" title="Mobile View"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-beige hover:text-white transition cursor-pointer">
+            <i class="fa-solid fa-mobile-screen-button mr-1"></i>Mobile
+          </button>
+        </div>
+
+        <a href="index.html" class="text-gold hover:underline font-semibold ml-auto sm:ml-0">
           <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
         </a>
       </div>
     </div>
   </div>
 
-  <!-- MINI HEADER WITH OFFICIAL LOGO (.webp FIXED) -->
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
   <header class="bg-navy text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
           <img src="assets/images/bd-logo.webp" alt="Government of the People's Republic of Bangladesh"
                class="w-full h-full object-contain rounded-full" />
         </div>
         <div>
-          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
-          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+          <h2 class="text-base sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition leading-tight">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
         </div>
       </a>
     </div>
   </header>
 
-  <!-- NAVBAR (ALL PAGES DIRECTLY LINKED) -->
+  <!-- NAVBAR (Desktop Row + Vertical Mobile Drawer) -->
   <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+      <!-- Desktop Links -->
+      <div id="desktop-nav-links" class="hidden md:flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
         <a href="index.html" title="Home"
            class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
           <i class="fa-solid fa-house"></i>
@@ -117,32 +210,72 @@
         <a href="service-sectors.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">Service Sectors</a>
         <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
         <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Foreign Investment</a>
-        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
-        <a href="index.html#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="gallery.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="index.html#footer" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
         <a href="national-portal.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
         <a href="bangla-ai-tools.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
-        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+        <a href="index.html#services" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+      </div>
+
+      <!-- Mobile Header Bar -->
+      <div id="mobile-nav-header" class="md:hidden flex items-center justify-between w-full h-13 py-2.5">
+        <span class="text-gold font-bold text-sm tracking-wide flex items-center gap-2">
+          <i class="fa-solid fa-compass"></i> Service Sectors Menu
+        </span>
+        <button onclick="toggleMobileMenu()" class="text-white hover:text-gold p-1.5 focus:outline-none cursor-pointer">
+          <i id="menu-toggle-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Vertical Dropdown Menu -->
+      <div id="mobile-menu" class="hidden pb-4 pt-2 border-t border-white/15">
+        <div class="flex flex-col space-y-1.5 w-full">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-house text-gold w-5 text-center"></i> Home
+          </a>
+          <a href="about-bangladesh.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-flag text-gold w-5 text-center"></i> About Bangladesh
+          </a>
+          <a href="e-services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-globe text-gold w-5 text-center"></i> e-Services
+          </a>
+          <a href="service-sectors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm">
+            <i class="fa-solid fa-layer-group w-5 text-center"></i> Service Sectors
+          </a>
+          <a href="trade-business.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-briefcase text-gold w-5 text-center"></i> Trade &amp; Business
+          </a>
+          <a href="gallery.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-images text-gold w-5 text-center"></i> Photo Gallery
+          </a>
+          <a href="national-portal.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-landmark text-gold w-5 text-center"></i> National Portal
+          </a>
+          <a href="bangla-ai-tools.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-robot text-gold w-5 text-center"></i> Bangla AI Tools
+          </a>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-- MAIN CONTENT: SERVICE SECTORS -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <section class="bg-white rounded-2xl shadow-lg border border-beige p-6 sm:p-10">
-      
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <section class="bg-white rounded-2xl shadow-lg border border-beige p-5 sm:p-10">
+
       <!-- Header -->
-      <div class="border-b border-beige pb-5 mb-8">
+      <div class="border-b border-beige pb-4 sm:pb-5 mb-6 sm:mb-8">
         <div class="text-xs text-gold-dark font-semibold uppercase tracking-widest mb-1">
           <a href="index.html" class="hover:underline">Home</a> <span class="mx-1.5 text-gray-400">/</span> Service Sectors
         </div>
         <h1 class="font-bn text-2xl sm:text-3xl font-bold text-navy">প্রয়োজনীয় তথ্য ও সেবা</h1>
       </div>
 
-      <!-- 3-Column Layout Matching Screenshot (With Blue Category Headers) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <!-- 3-Column Layout (Stacks cleanly to 1 column on Mobile) -->
+      <div id="sectors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start">
 
         <!-- COLUMN 1 -->
-        <div class="space-y-7">
+        <div class="space-y-5 sm:space-y-7">
           <!-- কৃষি -->
           <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
             <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
@@ -194,7 +327,7 @@
         </div>
 
         <!-- COLUMN 2 -->
-        <div class="space-y-7">
+        <div class="space-y-5 sm:space-y-7">
           <!-- প্রতিরক্ষা -->
           <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
             <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
@@ -249,7 +382,7 @@
         </div>
 
         <!-- COLUMN 3 -->
-        <div class="space-y-7">
+        <div class="space-y-5 sm:space-y-7">
           <!-- দুর্যোগ ব্যবস্থাপনা -->
           <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
             <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
@@ -301,7 +434,7 @@
   </main>
 
   <!-- HERITAGE ILLUSTRATION STRIP -->
-  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-8">
+  <div class="heritage-strip bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
       <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
            class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
@@ -311,7 +444,7 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="bg-navy text-beige py-8">
+  <footer class="bg-navy text-beige py-7">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left text-[11px] text-beige/80">
         © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
@@ -323,9 +456,85 @@
     </div>
   </footer>
 
+  <!-- NATIVE APP-STYLE MOBILE BOTTOM NAV BAR -->
+  <div id="mobile-bottom-nav" class="bg-navy-dark/95 backdrop-blur-md border-t border-gold/40 items-center justify-around px-2 py-2 shadow-2xl">
+    <a href="index.html" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition">
+      <i class="fa-solid fa-house text-base"></i>
+      <span>Home</span>
+    </a>
+    <a href="service-sectors.html" class="flex flex-col items-center text-gold text-[10px] font-bold gap-0.5">
+      <i class="fa-solid fa-layer-group text-base"></i>
+      <span>Sectors</span>
+    </a>
+    <a href="tel:999" class="flex flex-col items-center text-rose-400 hover:text-rose-300 text-[10px] font-medium gap-0.5 transition">
+      <div class="w-9 h-9 -mt-5 rounded-full bg-red-600 text-white border-2 border-gold flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-phone-volume text-sm"></i>
+      </div>
+      <span class="text-beige">999</span>
+    </a>
+    <a href="e-services.html" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition">
+      <i class="fa-solid fa-globe text-base"></i>
+      <span>Services</span>
+    </a>
+    <button onclick="openMenuAndScroll()" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition cursor-pointer">
+      <i class="fa-solid fa-bars text-base"></i>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <!-- JAVASCRIPT -->
   <script>
+    // 1. Live Date
     const now = new Date();
     document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    // 2. Desktop / Mobile View Switcher (Synced with index.html via localStorage)
+    function setViewMode(mode) {
+      const deskBtn = document.getElementById('view-desktop');
+      const mobBtn = document.getElementById('view-mobile');
+
+      if (mode === 'mobile') {
+        document.body.classList.add('mobile-preview');
+        if (mobBtn && deskBtn) {
+          mobBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+          mobBtn.classList.remove('text-beige', 'font-semibold');
+          deskBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+          deskBtn.classList.add('text-beige', 'font-semibold');
+        }
+        localStorage.setItem('portalViewMode', 'mobile');
+      } else {
+        document.body.classList.remove('mobile-preview');
+        if (mobBtn && deskBtn) {
+          deskBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+          deskBtn.classList.remove('text-beige', 'font-semibold');
+          mobBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+          mobBtn.classList.add('text-beige', 'font-semibold');
+        }
+        localStorage.setItem('portalViewMode', 'desktop');
+      }
+    }
+
+    if (localStorage.getItem('portalViewMode') === 'mobile') {
+      setViewMode('mobile');
+    }
+
+    // 3. Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-toggle-icon');
+      menu.classList.toggle('hidden');
+      if (icon) {
+        icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+      }
+    }
+
+    function openMenuAndScroll() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-toggle-icon');
+      menu.classList.remove('hidden');
+      if (icon) icon.className = 'fa-solid fa-xmark text-xl';
+      menu.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   </script>
 </body>
 </html>
