@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Sectors — Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .sector-link {
+      transition: all 0.18s ease;
+    }
+    .sector-link:hover {
+      background-color: #EFF4FB;
+      color: #1F2A44;
+      padding-left: 14px;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.png" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">Service Sectors</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="index.html#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="index.html#portals" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT: SERVICE SECTORS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <section class="bg-white rounded-2xl shadow-lg border border-beige p-6 sm:p-10">
+      
+      <!-- Header -->
+      <div class="border-b border-beige pb-5 mb-8">
+        <div class="text-xs text-gold-dark font-semibold uppercase tracking-widest mb-1">
+          <a href="index.html" class="hover:underline">Home</a> <span class="mx-1.5 text-gray-400">/</span> Service Sectors
+        </div>
+        <h1 class="font-bn text-2xl sm:text-3xl font-bold text-navy">প্রয়োজনীয় তথ্য ও সেবা</h1>
+      </div>
+
+      <!-- 3-Column Layout Matching Screenshot (With Blue Category Headers) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+
+        <!-- COLUMN 1 -->
+        <div class="space-y-7">
+          <!-- কৃষি -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-seedling text-gold text-sm"></i> কৃষি
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের কৃষি</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">কৃষি তথ্য</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">কৃষি বিপণন তথ্য</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের সোনালী আঁশ</a></li>
+            </ul>
+          </div>
+
+          <!-- পরিবেশ ও বন -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-tree text-gold text-sm"></i> পরিবেশ ও বন
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের পরিবেশ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের বন</a></li>
+            </ul>
+          </div>
+
+          <!-- শিক্ষা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-gold text-sm"></i> শিক্ষা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের শিক্ষা ব্যবস্থা</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">শিক্ষা বিষয়ক তথ্য</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">শিক্ষা মন্ত্রণালয়</a></li>
+            </ul>
+          </div>
+
+          <!-- আইন শৃঙ্খলা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-gold text-sm"></i> আইন শৃঙ্খলা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">আনসার ও ভিডিপি</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পুলিশের সাথে জরুরি যোগাযোগ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">ফায়ার সার্ভিস ও সিভিল ডিফেন্স</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">র‍্যাব</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMN 2 -->
+        <div class="space-y-7">
+          <!-- প্রতিরক্ষা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-jet-fighter text-gold text-sm"></i> প্রতিরক্ষা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">প্রতিরক্ষা মন্ত্রণালয়</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">সশস্ত্র বাহিনী বিভাগ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশ সেনাবাহিনী</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশ নৌবাহিনী</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশ বিমানবাহিনী</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বর্ডার গার্ড বাংলাদেশ (বিজিবি)</a></li>
+            </ul>
+          </div>
+
+          <!-- স্বাস্থ্য সেবা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-heart-pulse text-gold text-sm"></i> স্বাস্থ্য সেবা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশের স্বাস্থ্য ব্যবস্থা</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পরিবার পরিকল্পনা</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">মেডিকেল কলেজ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">আন্তর্জাতিক স্বাস্থ্য সংস্থা</a></li>
+            </ul>
+          </div>
+
+          <!-- নিয়োগ সংক্রান্ত -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-user-tie text-gold text-sm"></i> নিয়োগ সংক্রান্ত
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বিজ্ঞাপন / ফলাফল</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বিসিএস লিখিত পরীক্ষার সিলেবাস</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশ পাবলিক সার্ভিস কমিশন</a></li>
+            </ul>
+          </div>
+
+          <!-- ভ্রমণ -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-plane-departure text-gold text-sm"></i> ভ্রমণ
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">হজ্জ্ব সেবা</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পাসপোর্ট</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">ভিসা</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMN 3 -->
+        <div class="space-y-7">
+          <!-- দুর্যোগ ব্যবস্থাপনা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-cloud-showers-heavy text-gold text-sm"></i> দুর্যোগ ব্যবস্থাপনা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">আবহাওয়া পূর্বাভাস</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">প্রাকৃতিক দুর্যোগে জরুরী টেলিফোন</a></li>
+            </ul>
+          </div>
+
+          <!-- পরিষেবা -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-plug-circle-bolt text-gold text-sm"></i> পরিষেবা
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">বাংলাদেশ টেলিকমিউনিকেশনস কোম্পানি লিমিটেড</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">টেলিফোন বিল গ্রহণকারী ব্যাংকসমূহ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">ঢাকা উত্তর সিটি কর্পোরেশন</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">ঢাকা দক্ষিণ সিটি কর্পোরেশন</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বিদ্যুৎ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">লোডশেডিংয়ের সময়সূচি</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">গ্যাস</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">গ্যাস নিরাপত্তা - জরুরী যোগাযোগ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পরিস্থিতি প্রতিবেদন</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পানি ও পয়ঃনিষ্কাশন</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">স্থানীয় সরকার বিভাগ</a></li>
+            </ul>
+          </div>
+
+          <!-- যোগাযোগ ও পরিবহন -->
+          <div class="rounded-xl overflow-hidden border border-beige/80 shadow-sm">
+            <h2 class="bg-navy-royal text-white font-bn font-bold text-base px-4 py-2.5 flex items-center gap-2">
+              <i class="fa-solid fa-truck-fast text-gold text-sm"></i> যোগাযোগ ও পরিবহন
+            </h2>
+            <ul class="divide-y divide-dotted divide-gray-300 text-sm font-bn text-navy">
+              <li><a href="#" class="sector-link block px-4 py-2.5">পোস্ট অফিস</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পোস্টাল ট্র্যাকিং</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">পোস্টকোডসমূহ</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">বিশেষায়িত ডাক সেবা</a></li>
+              <li><a href="#" class="sector-link block px-4 py-2.5">প্রাইজবন্ডের ফলাফল</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- HERITAGE ILLUSTRATION STRIP -->
+  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
+      <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
+           class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
+      <img src="assets/images/footer-monument.webp" alt="National Martyrs Memorial of Bangladesh"
+           class="w-44 sm:w-72 lg:w-80 h-auto object-contain -mb-1 select-none pointer-events-none" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left text-[11px] text-beige/80">
+        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+      </div>
+      <div class="bg-white rounded-xl px-3 py-1.5 shadow inline-block">
+        <img src="assets/images/partners-logos.webp" alt="a2i, Cabinet Division, ICT Division, UNDP"
+             class="h-10 sm:h-12 w-auto object-contain" />
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>
