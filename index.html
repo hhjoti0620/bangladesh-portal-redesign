@@ -64,7 +64,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Dynamic 3D Ken Burns Zoom Animation */
     @keyframes kenBurnsZoom {
       0% { transform: scale(1); }
       100% { transform: scale(1.08); }
@@ -72,7 +71,6 @@
     .hero-dynamic-bg {
       animation: kenBurnsZoom 14s ease-in-out infinite alternate;
     }
-    /* Smooth Text Fade-Slide Animation */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -142,31 +140,12 @@
     </div>
     <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(22,31,51,0.58) 0%, rgba(31,42,68,0.28) 50%, rgba(198,167,94,0.18) 100%);"></div>
 
-    <!-- Top Brand Logo Inside Hero (Official Bangladesh Seal) -->
+    <!-- Top Brand Logo Inside Hero (Using assets/images/bd-logo.png) -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0">
-          <!-- Official Government Seal of Bangladesh (Clean SVG) -->
-          <svg viewBox="0 0 120 120" class="w-full h-full">
-            <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#006A4E" stroke-width="4"/>
-            <circle cx="60" cy="60" r="42" fill="#FFFFFF" stroke="#006A4E" stroke-width="1.5"/>
-            <!-- 4 Decorative Stars -->
-            <circle cx="14" cy="60" r="2.2" fill="#D62728"/>
-            <circle cx="106" cy="60" r="2.2" fill="#D62728"/>
-            <circle cx="60" cy="14" r="2.2" fill="#D62728"/>
-            <circle cx="60" cy="106" r="2.2" fill="#D62728"/>
-            <!-- Curved Text Representation -->
-            <text font-size="9" font-weight="700" fill="#006A4E" text-anchor="middle" font-family="Hind Siliguri, sans-serif">
-              <textPath href="#topArc" startOffset="50%">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</textPath>
-            </text>
-            <defs>
-              <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
-            </defs>
-            <!-- Center Red Circle -->
-            <circle cx="60" cy="60" r="32" fill="#E32636"/>
-            <!-- Golden Map of Bangladesh -->
-            <path d="M55,34 C58,34 61,37 61,40 C61,42 64,43 66,45 C68,47 69,50 67,53 C69,55 72,56 73,59 C74,62 71,65 69,67 C68,70 67,73 65,76 C64,79 62,82 60,82 C58,82 58,79 57,76 C55,74 52,73 50,71 C48,69 49,66 51,64 C49,61 46,59 47,55 C48,51 50,49 52,47 C51,44 50,41 51,38 C52,35 53,34 55,34 Z" fill="#F4C430"/>
-          </svg>
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.png" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
         </div>
         <div>
           <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition drop-shadow">Bangladesh National Portal</h2>
@@ -221,7 +200,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-14">
         <div class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
-          <!-- Home Icon -->
           <a href="index.html" onclick="setActiveNav(this)" title="Home"
              class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap flex items-center justify-center">
             <i class="fa-solid fa-house"></i>
@@ -251,7 +229,7 @@
         <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">e-Services</a>
         <a href="#portals" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Service Sectors</a>
         <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Trade &amp; Business</a>
-        <a href="#gallery" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Foreign Investment</a>
+        <a href="gallery.html" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Photo Gallery</a>
         <a href="#footer" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Law &amp; Policy</a>
         <a href="#portals" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">National Portal</a>
         <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Bangla AI Tools</a>
@@ -269,7 +247,6 @@
       </button>
 
       <div id="promo-strip" class="flex gap-3.5 overflow-x-auto no-scrollbar scroll-smooth w-full sm:px-8 py-1">
-        <!-- 1. myGov -->
         <a href="#services" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
           <div class="w-9 h-9 rounded-full bg-emerald-50 border border-[#006A4E] flex items-center justify-center text-[#D62728] font-extrabold text-xs">BD</div>
           <div class="leading-tight">
@@ -278,7 +255,6 @@
           </div>
         </a>
 
-        <!-- 2. ৫০০০+ সার্কুলার -->
         <a href="#services" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#1B5E3F] to-[#234E3C] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-lg font-bold leading-none">৫০০০+ সার্কুলার</div>
@@ -287,7 +263,6 @@
           <i class="fa-solid fa-folder-open text-2xl text-gold-light/90"></i>
         </a>
 
-        <!-- 3. মোবাইল অ্যাপস -->
         <a href="#services" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#3A285B] to-[#2A2048] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none">মোবাইল অ্যাপস</div>
@@ -296,7 +271,6 @@
           <i class="fa-solid fa-mobile-screen-button text-2xl text-gold-light"></i>
         </a>
 
-        <!-- 4. ৬০০+ ই-সেবা -->
         <a href="#services" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#164E63] to-[#1D3E53] border border-white/15 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-lg font-bold leading-none">৬০০+ ই-সেবা</div>
@@ -305,7 +279,6 @@
           <i class="fa-solid fa-layer-group text-2xl text-gold-light/90"></i>
         </a>
 
-        <!-- 5. 333 তথ্য ও সেবা -->
         <a href="#emergency" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-[#FAF8F4] border border-gold/60 p-3 flex items-center justify-center gap-2.5 shadow">
           <div class="w-10 h-10 rounded-full border-2 border-[#4B2E83] flex items-center justify-center text-[#4B2E83] font-bold text-sm">
             <i class="fa-solid fa-phone-volume"></i>
@@ -316,8 +289,7 @@
           </div>
         </a>
 
-        <!-- 6. ঐতিহ্য ও সংস্কৃতি -->
-        <a href="#gallery" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#F4EFE6] to-[#E8DCC8] border border-gold/70 p-3 flex items-center justify-between text-navy shadow">
+        <a href="gallery.html" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#F4EFE6] to-[#E8DCC8] border border-gold/70 p-3 flex items-center justify-between text-navy shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none text-navy">ঐতিহ্য ও সংস্কৃতি</div>
             <div class="font-bn text-[11px] text-navy/80 mt-1.5">বাংলাদেশ এক্সপ্লোর করুন</div>
@@ -325,7 +297,6 @@
           <i class="fa-solid fa-landmark-dome text-2xl text-[#8B6B2E]"></i>
         </a>
 
-        <!-- 7. ই-পাসপোর্ট নবায়ন -->
         <a href="#services" class="promo-card min-w-[205px] shrink-0 h-[78px] rounded-xl bg-gradient-to-br from-[#0E4F37] to-[#0B3B29] border border-gold/50 p-3.5 flex items-center justify-between text-white shadow">
           <div>
             <div class="font-bn text-base font-bold leading-none">ই-পাসপোর্ট নবায়ন</div>
@@ -387,7 +358,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT COLUMN (Government Services) -->
+      <!-- LEFT COLUMN (Government Services with See More / See Less) -->
       <section id="services" class="lg:col-span-9 bg-white rounded-2xl shadow-lg border border-beige p-5 sm:p-8">
         <div class="text-center mb-6">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">GOVERNMENT SERVICES</h2>
@@ -404,9 +375,12 @@
 
         <div id="service-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
+        <!-- See More / See Less Toggle Button -->
         <div class="text-center mt-8">
-          <button onclick="alert('Opening full e-Services Directory...')" class="px-7 py-2.5 rounded-full border-2 border-gold text-navy font-bold text-sm hover:bg-gold hover:text-navy transition shadow-sm cursor-pointer">
-            See More Services <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+          <button id="toggle-services-btn" onclick="toggleMoreServices()"
+                  class="px-7 py-2.5 rounded-full border-2 border-gold text-navy font-bold text-sm hover:bg-gold hover:text-navy transition shadow-sm cursor-pointer inline-flex items-center gap-2">
+            <span>See More Services</span>
+            <i id="toggle-services-icon" class="fa-solid fa-chevron-down text-xs"></i>
           </button>
         </div>
       </section>
@@ -512,47 +486,45 @@
         </div>
       </div>
 
-      <!-- Photo Grid (6 Columns - Exact Names Matching Assets) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="gallery-grid">
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 1.webp" alt="Nafakhum Falls" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Nafakhum Falls</div>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        </a>
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 2.webp" alt="Golden Harvest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Golden Harvest</div>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        </a>
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 3.webp" alt="Winter Morning" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Winter Morning</div>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        </a>
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 4.webp" alt="Cox's Bazar Beach" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Cox's Bazar Beach</div>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        </a>
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 5.webp" alt="Nouka Baich" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Nouka Baich</div>
-        </div>
-        <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
+        </a>
+        <a href="gallery.html" class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition block">
           <div class="h-28 overflow-hidden">
             <img src="assets/images/photo gallery 6.webp" alt="Sundarbans Forest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Sundarbans Forest</div>
-        </div>
+        </a>
       </div>
 
-      <!-- Video Section (Hidden by default, shows when 'Video' tab is clicked) -->
       <div id="gallery-video" class="hidden">
         <div class="max-w-2xl mx-auto bg-white rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/60">
           <div class="relative w-full pb-[56.25%]">
@@ -609,9 +581,9 @@
         <div>
           <h4 class="text-gold font-bold text-sm mb-3">Important Links</h4>
           <ul class="space-y-2 text-xs text-beige/80">
-            <li><a href="#" class="hover:text-gold transition">Ministries &amp; Divisions</a></li>
-            <li><a href="#" class="hover:text-gold transition">Secretariats</a></li>
-            <li><a href="#" class="hover:text-gold transition">National Portal</a></li>
+            <li><a href="#stats" class="hover:text-gold transition">Ministries &amp; Divisions</a></li>
+            <li><a href="#portals" class="hover:text-gold transition">Secretariats</a></li>
+            <li><a href="gallery.html" class="hover:text-gold transition">Photo Gallery</a></li>
             <li><a href="#" class="hover:text-gold transition">Feedback &amp; Support</a></li>
           </ul>
         </div>
@@ -619,14 +591,13 @@
         <div>
           <h4 class="text-gold font-bold text-sm mb-3">Citizen Services</h4>
           <ul class="space-y-2 text-xs text-beige/80">
-            <li><a href="#" class="hover:text-gold transition">e-Mutation</a></li>
-            <li><a href="#" class="hover:text-gold transition">Birth Registration</a></li>
-            <li><a href="#" class="hover:text-gold transition">NID Services</a></li>
-            <li><a href="#" class="hover:text-gold transition">e-Passport</a></li>
+            <li><a href="#services" class="hover:text-gold transition">e-Mutation</a></li>
+            <li><a href="#services" class="hover:text-gold transition">Birth Registration</a></li>
+            <li><a href="#services" class="hover:text-gold transition">NID Services</a></li>
+            <li><a href="#services" class="hover:text-gold transition">e-Passport</a></li>
           </ul>
         </div>
 
-        <!-- Partners Logos (Enlarged & Clear) -->
         <div>
           <h4 class="text-gold font-bold text-sm mb-3">Planning and Implementation</h4>
           <div class="bg-white rounded-xl px-4 py-2.5 shadow-lg inline-block overflow-hidden w-full max-w-[340px]">
@@ -637,7 +608,7 @@
       </div>
 
       <div class="pt-5 text-center text-[11px] text-beige/70">
-        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal) | Site last updated: Saturday, October 17, 2026 at 10:53:32
+        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal) | Site last updated: December 31, 2026
       </div>
     </div>
   </footer>
@@ -651,7 +622,7 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // 1. Live Dynamic Date (Auto-updates daily)
+    // 1. Live Dynamic Date
     function updateLiveDate(lang = 'en') {
       const now = new Date();
       const options = { day: 'numeric', month: 'long', year: 'numeric' };
@@ -660,7 +631,7 @@
     }
     updateLiveDate('en');
 
-    // 2. Service Tabs Data
+    // 2. Service Tabs Data + Extra Services for See More / See Less
     const servicesData = {
       popular: [
         { icon: 'fa-circle-question', title: 'Ask Your Question', desc: 'Get quick answers to citizen queries' },
@@ -670,11 +641,20 @@
         { icon: 'fa-chart-pie', title: 'Finance & Trade', desc: 'Banking, tax & business licensing' },
         { icon: 'fa-user-tie', title: 'Recruitment', desc: 'Government job circulars & results' },
         { icon: 'fa-passport', title: 'Passport & Visa', desc: 'e-Passport, visa & immigration' },
-        { icon: 'fa-graduation-cap', title: 'Education', desc: 'Admissions, scholarships & results' }
+        { icon: 'fa-graduation-cap', title: 'Education', desc: 'Admissions, scholarships & results' },
+        // Hidden initially (shown on "See More Services")
+        { icon: 'fa-id-card', title: 'Smart NID Portal', desc: 'Download or correct NID card online' },
+        { icon: 'fa-landmark', title: 'e-Mutation', desc: 'Online land mutation & tracking' },
+        { icon: 'fa-stethoscope', title: 'Telemedicine 16263', desc: '24/7 digital health consultation' },
+        { icon: 'fa-leaf', title: 'Krishi Batayon', desc: 'Smart agriculture advisory services' },
+        { icon: 'fa-baby', title: 'Birth Registration', desc: 'Online birth & death certificates' },
+        { icon: 'fa-car', title: 'BRTA Services', desc: 'Driving license & vehicle registration' },
+        { icon: 'fa-receipt', title: 'e-TIN & Tax', desc: 'Income tax return & TIN certificate' },
+        { icon: 'fa-train', title: 'Railway e-Ticket', desc: 'Online train ticket booking' }
       ],
       new: [
         { icon: 'fa-id-card', title: 'Smart NID Portal', desc: 'Download or correct NID card online' },
-        { icon: 'fa-land-mine-on', title: 'e-Mutation', desc: 'Online land mutation & tracking' },
+        { icon: 'fa-landmark', title: 'e-Mutation', desc: 'Online land mutation & tracking' },
         { icon: 'fa-stethoscope', title: 'Telemedicine 16263', desc: '24/7 digital health consultation' },
         { icon: 'fa-leaf', title: 'Krishi Batayon', desc: 'Smart agriculture advisory services' }
       ],
@@ -698,14 +678,25 @@
         { icon: 'fa-file-invoice-dollar', title: 'Utility Bills', desc: 'Electricity, water, gas & phone bills' },
         { icon: 'fa-user-tie', title: 'Recruitment', desc: 'Government job circulars & results' },
         { icon: 'fa-leaf', title: 'Krishi Batayon', desc: 'Smart agriculture advisory services' },
-        { icon: 'fa-folder-tree', title: 'e-Nothi System', desc: 'Digital file movement & approvals' }
+        { icon: 'fa-folder-tree', title: 'e-Nothi System', desc: 'Digital file movement & approvals' },
+        { icon: 'fa-baby', title: 'Birth Registration', desc: 'Online birth & death certificates' },
+        { icon: 'fa-car', title: 'BRTA Services', desc: 'Driving license & vehicle registration' },
+        { icon: 'fa-receipt', title: 'e-TIN & Tax', desc: 'Income tax return & TIN certificate' },
+        { icon: 'fa-train', title: 'Railway e-Ticket', desc: 'Online train ticket booking' }
       ]
     };
 
+    let activeServiceTab = 'popular';
+    let showAllServices = false;
+
     function renderServices(category) {
+      activeServiceTab = category;
       const grid = document.getElementById('service-cards-grid');
+      const btn = document.getElementById('toggle-services-btn');
       const items = servicesData[category] || servicesData.popular;
-      grid.innerHTML = items.map(item => `
+      const visibleItems = showAllServices ? items : items.slice(0, 8);
+
+      grid.innerHTML = visibleItems.map(item => `
         <a href="#" class="group border border-beige rounded-2xl p-5 text-center bg-white hover:border-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center">
           <div class="w-12 h-12 rounded-xl bg-beige-light text-navy group-hover:bg-navy group-hover:text-gold flex items-center justify-center text-xl mb-3 transition-colors">
             <i class="fa-solid ${item.icon}"></i>
@@ -714,6 +705,21 @@
           <p class="text-[11px] text-gray-500 mt-1 leading-snug">${item.desc}</p>
         </a>
       `).join('');
+
+      if (items.length <= 8) {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        btn.querySelector('span').innerText = showAllServices ? 'See Less' : 'See More Services';
+        document.getElementById('toggle-services-icon').className = showAllServices
+          ? 'fa-solid fa-chevron-up text-xs'
+          : 'fa-solid fa-chevron-down text-xs';
+      }
+    }
+
+    function toggleMoreServices() {
+      showAllServices = !showAllServices;
+      renderServices(activeServiceTab);
     }
 
     function switchServiceTab(category, btn) {
@@ -723,6 +729,7 @@
       });
       btn.classList.add('bg-navy', 'text-white', 'shadow');
       btn.classList.remove('bg-beige-light', 'text-navy');
+      showAllServices = false;
       renderServices(category);
     }
 
@@ -739,34 +746,10 @@
 
     // 3. Dynamic Auto-Sliding Hero Banner
     const heroSlides = [
-      {
-        bg: 'assets/images/hero-3d.webp',
-        subtitleEn: 'Welcome to',
-        titleEn: 'Bangladesh National Portal',
-        subtitleBn: 'স্বাগতম',
-        titleBn: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন'
-      },
-      {
-        bg: 'assets/images/slide-2.webp',
-        subtitleEn: 'Seat of Democracy',
-        titleEn: 'Jatiya Sangsad Bhaban',
-        subtitleBn: 'গণতন্ত্রের প্রতীক',
-        titleBn: 'জাতীয় সংসদ ভবন'
-      },
-      {
-        bg: 'assets/images/slide-3.webp',
-        subtitleEn: 'Symbol of Language Movement',
-        titleEn: 'Central Shaheed Minar',
-        subtitleBn: 'ভাষা আন্দোলনের প্রতীক',
-        titleBn: 'কেন্দ্রীয় শহীদ মিনার'
-      },
-      {
-        bg: 'assets/images/slide-4.webp',
-        subtitleEn: 'Official Residence of the President',
-        titleEn: 'Bangabhaban',
-        subtitleBn: 'রাষ্ট্রপতির সরকারি বাসভবন',
-        titleBn: 'বঙ্গভবন'
-      }
+      { bg: 'assets/images/hero-3d.webp', subtitleEn: 'Welcome to', titleEn: 'Bangladesh National Portal', subtitleBn: 'স্বাগতম', titleBn: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন' },
+      { bg: 'assets/images/slide-2.webp', subtitleEn: 'Seat of Democracy', titleEn: 'Jatiya Sangsad Bhaban', subtitleBn: 'গণতন্ত্রের প্রতীক', titleBn: 'জাতীয় সংসদ ভবন' },
+      { bg: 'assets/images/slide-3.webp', subtitleEn: 'Symbol of Language Movement', titleEn: 'Central Shaheed Minar', subtitleBn: 'ভাষা আন্দোলনের প্রতীক', titleBn: 'কেন্দ্রীয় শহীদ মিনার' },
+      { bg: 'assets/images/slide-4.webp', subtitleEn: 'Official Residence of the President', titleEn: 'Bangabhaban', subtitleBn: 'রাষ্ট্রপতির সরকারি বাসভবন', titleBn: 'বঙ্গভবন' }
     ];
 
     let currentSlide = 0;
@@ -804,12 +787,8 @@
     function nextSlide() { setSlide(currentSlide + 1); }
     function prevSlide() { setSlide(currentSlide - 1); }
 
-    function startAutoSlide() {
-      autoSlideTimer = setInterval(nextSlide, 5000);
-    }
-    function stopAutoSlide() {
-      clearInterval(autoSlideTimer);
-    }
+    function startAutoSlide() { autoSlideTimer = setInterval(nextSlide, 5000); }
+    function stopAutoSlide() { clearInterval(autoSlideTimer); }
 
     const heroBanner = document.getElementById('hero-banner');
     heroBanner.addEventListener('mouseenter', stopAutoSlide);
