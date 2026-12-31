@@ -106,12 +106,25 @@
       padding-bottom: 3rem !important;
     }
 
-    /* Navbar: Hide desktop links, show Mobile Menu header */
-    body.mobile-preview nav .hidden.md\:flex {
+    /* Navbar FIX: Vertical stacked dropdown menu */
+    body.mobile-preview nav #desktop-nav-links {
       display: none !important;
     }
-    body.mobile-preview nav .md\:hidden {
+    body.mobile-preview nav #mobile-nav-header {
       display: flex !important;
+      width: 100% !important;
+    }
+    body.mobile-preview #mobile-menu {
+      display: block !important;
+      width: 100% !important;
+    }
+    body.mobile-preview #mobile-menu.hidden {
+      display: none !important;
+    }
+    body.mobile-preview #mobile-menu a {
+      display: flex !important;
+      align-items: center !important;
+      width: 100% !important;
     }
 
     /* Stats Bar: Clean 2-column grid (no text overlapping!) */
@@ -362,47 +375,67 @@
     </button>
   </header>
 
-  <!-- ==================== 3. STICKY NAVBAR ==================== -->
+  <!-- ==================== 3. STICKY NAVBAR (FIXED VERTICAL MOBILE MENU) ==================== -->
   <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-13 sm:h-14 py-1">
-        <div class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
-          <a href="index.html" title="Home"
-             class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap flex items-center justify-center">
-            <i class="fa-solid fa-house"></i>
-          </a>
-          <a href="about-bangladesh.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
-          <a href="e-services.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
-          <a href="service-sectors.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
-          <a href="trade-business.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
-          <a href="trade-business.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Foreign Investment</a>
-          <a href="#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
-          <a href="national-portal.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
-          <a href="bangla-ai-tools.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
-          <a href="#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
-        </div>
-
-        <div class="md:hidden flex items-center justify-between w-full px-1">
-          <span class="text-gold font-bold text-sm tracking-wide flex items-center gap-2">
-            <i class="fa-solid fa-compass"></i> Quick Navigation
-          </span>
-          <button onclick="toggleMobileMenu()" class="text-white hover:text-gold p-2 focus:outline-none cursor-pointer">
-            <i class="fa-solid fa-bars text-xl"></i>
-          </button>
-        </div>
+      <!-- Desktop Links Row -->
+      <div id="desktop-nav-links" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar h-14 py-1">
+        <a href="index.html" title="Home"
+           class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap flex items-center justify-center">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="trade-business.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="trade-business.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Foreign Investment</a>
+        <a href="#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="national-portal.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="bangla-ai-tools.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 space-y-1 border-t border-white/10">
-        <a href="index.html" class="block px-4 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm"><i class="fa-solid fa-house mr-2"></i> Home</a>
-        <a href="about-bangladesh.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-flag mr-2 text-gold w-4"></i> About Bangladesh</a>
-        <a href="e-services.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-globe mr-2 text-gold w-4"></i> e-Services</a>
-        <a href="service-sectors.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-layer-group mr-2 text-gold w-4"></i> Service Sectors</a>
-        <a href="trade-business.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-briefcase mr-2 text-gold w-4"></i> Trade &amp; Business</a>
-        <a href="gallery.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-images mr-2 text-gold w-4"></i> Photo Gallery</a>
-        <a href="national-portal.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-landmark mr-2 text-gold w-4"></i> National Portal</a>
-        <a href="bangla-ai-tools.html" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-robot mr-2 text-gold w-4"></i> Bangla AI Tools</a>
-        <a href="#footer" class="block px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm"><i class="fa-solid fa-scale-balanced mr-2 text-gold w-4"></i> Law &amp; Policy</a>
+      <!-- Mobile Header Bar -->
+      <div id="mobile-nav-header" class="md:hidden flex items-center justify-between w-full h-13 py-2.5">
+        <span class="text-gold font-bold text-sm tracking-wide flex items-center gap-2">
+          <i class="fa-solid fa-compass"></i> Quick Navigation
+        </span>
+        <button onclick="toggleMobileMenu()" class="text-white hover:text-gold p-1.5 focus:outline-none cursor-pointer">
+          <i id="menu-toggle-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Vertical Dropdown Menu (Outside any flex row!) -->
+      <div id="mobile-menu" class="hidden pb-4 pt-2 border-t border-white/15">
+        <div class="flex flex-col space-y-1.5 w-full">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm">
+            <i class="fa-solid fa-house w-5 text-center"></i> Home
+          </a>
+          <a href="about-bangladesh.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-flag text-gold w-5 text-center"></i> About Bangladesh
+          </a>
+          <a href="e-services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-globe text-gold w-5 text-center"></i> e-Services
+          </a>
+          <a href="service-sectors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-layer-group text-gold w-5 text-center"></i> Service Sectors
+          </a>
+          <a href="trade-business.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-briefcase text-gold w-5 text-center"></i> Trade &amp; Business
+          </a>
+          <a href="gallery.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-images text-gold w-5 text-center"></i> Photo Gallery
+          </a>
+          <a href="national-portal.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-landmark text-gold w-5 text-center"></i> National Portal
+          </a>
+          <a href="bangla-ai-tools.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-robot text-gold w-5 text-center"></i> Bangla AI Tools
+          </a>
+          <a href="#footer" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-beige hover:bg-navy-light text-sm transition">
+            <i class="fa-solid fa-scale-balanced text-gold w-5 text-center"></i> Law &amp; Policy
+          </a>
+        </div>
       </div>
     </div>
   </nav>
@@ -783,7 +816,7 @@
       <span>Home</span>
     </a>
     <a href="#services" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition">
-      <i class="fa-solid fa-grid-2 text-base fa-layer-group"></i>
+      <i class="fa-solid fa-layer-group text-base"></i>
       <span>Services</span>
     </a>
     <a href="#emergency" class="flex flex-col items-center text-rose-400 hover:text-rose-300 text-[10px] font-medium gap-0.5 transition">
@@ -796,7 +829,7 @@
       <i class="fa-solid fa-images text-base"></i>
       <span>Gallery</span>
     </a>
-    <button onclick="toggleMobileMenu(); window.scrollTo({top: 320, behavior: 'smooth'});" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition cursor-pointer">
+    <button onclick="openMenuAndScroll()" class="flex flex-col items-center text-beige/80 hover:text-gold text-[10px] font-medium gap-0.5 transition cursor-pointer">
       <i class="fa-solid fa-bars text-base"></i>
       <span>Menu</span>
     </button>
@@ -837,7 +870,6 @@
       }
     }
 
-    // Apply saved view mode on load
     if (localStorage.getItem('portalViewMode') === 'mobile') {
       setViewMode('mobile');
     }
@@ -955,7 +987,20 @@
     renderServices('popular');
 
     function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-toggle-icon');
+      menu.classList.toggle('hidden');
+      if (icon) {
+        icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+      }
+    }
+
+    function openMenuAndScroll() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-toggle-icon');
+      menu.classList.remove('hidden');
+      if (icon) icon.className = 'fa-solid fa-xmark text-xl';
+      menu.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     // 3. Dynamic Auto-Sliding Hero Banner
