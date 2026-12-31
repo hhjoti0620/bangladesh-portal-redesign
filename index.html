@@ -56,6 +56,18 @@
       background-color: #F4EFE6;
       color: #1F2A44;
       font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+      transition: max-width 0.35s ease, box-shadow 0.35s ease;
+    }
+    /* Mobile Preview Mode on Desktop */
+    body.mobile-preview {
+      background-color: #0F172A !important;
+      max-width: 412px;
+      margin: 0 auto !important;
+      min-height: 100vh;
+      border-left: 8px solid #1E293B;
+      border-right: 8px solid #1E293B;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+      overflow-x: hidden;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -119,16 +131,31 @@
 </head>
 <body class="antialiased selection:bg-gold selection:text-navy">
 
-  <!-- ==================== 1. TOP UTILITY BAR (Only EN | বাংলা) ==================== -->
+  <!-- ==================== 1. TOP UTILITY BAR (Desktop/Mobile Toggle + EN | বাংলা) ==================== -->
   <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+        <span class="truncate"><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="setLanguage('en')" id="lang-en" class="font-bold text-gold hover:underline cursor-pointer">EN</button>
-        <span class="text-white/30">|</span>
-        <button onclick="setLanguage('bn')" id="lang-bn" class="font-bn text-beige/80 hover:text-gold transition cursor-pointer">বাংলা</button>
+      <div class="flex items-center gap-3">
+        <!-- Desktop / Mobile View Switcher -->
+        <div class="hidden sm:flex items-center bg-white/10 rounded-full p-0.5 border border-white/15">
+          <button onclick="setViewMode('desktop')" id="view-desktop" title="Desktop View"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold text-navy transition cursor-pointer">
+            <i class="fa-solid fa-desktop mr-1"></i>Desktop
+          </button>
+          <button onclick="setViewMode('mobile')" id="view-mobile" title="Mobile View"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-beige hover:text-white transition cursor-pointer">
+            <i class="fa-solid fa-mobile-screen-button mr-1"></i>Mobile
+          </button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-2">
+          <button onclick="setLanguage('en')" id="lang-en" class="font-bold text-gold hover:underline cursor-pointer">EN</button>
+          <span class="text-white/30">|</span>
+          <button onclick="setLanguage('bn')" id="lang-bn" class="font-bn text-beige/80 hover:text-gold transition cursor-pointer">বাংলা</button>
+        </div>
       </div>
     </div>
   </div>
@@ -630,6 +657,26 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
+    // 0. Desktop / Mobile View Switcher
+    function setViewMode(mode) {
+      const deskBtn = document.getElementById('view-desktop');
+      const mobBtn = document.getElementById('view-mobile');
+
+      if (mode === 'mobile') {
+        document.body.classList.add('mobile-preview');
+        mobBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+        mobBtn.classList.remove('text-beige', 'font-semibold');
+        deskBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+        deskBtn.classList.add('text-beige', 'font-semibold');
+      } else {
+        document.body.classList.remove('mobile-preview');
+        deskBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+        deskBtn.classList.remove('text-beige', 'font-semibold');
+        mobBtn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+        mobBtn.classList.add('text-beige', 'font-semibold');
+      }
+    }
+
     // 1. Live Dynamic Date
     function updateLiveDate(lang = 'en') {
       const now = new Date();
