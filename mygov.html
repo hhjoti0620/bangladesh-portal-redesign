@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myGov — Government Services in One Address | Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .service-card {
+      transition: all 0.22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #C6A75E;
+      box-shadow: 0 12px 26px -8px rgba(31, 42, 68, 0.18);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 600px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- PASSWORD POLICY POPUP MODAL (From Screenshot 1) -->
+  <div id="policy-modal" class="fixed inset-0 z-50 bg-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border-2 border-gold overflow-hidden relative">
+      <button onclick="closeModal()" aria-label="Close Notice"
+              class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-600 text-white hover:bg-rose-700 flex items-center justify-center shadow transition cursor-pointer">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+
+      <div class="bg-navy text-white px-6 py-4 border-b-2 border-gold flex items-center gap-3">
+        <i class="fa-solid fa-shield-halved text-gold text-xl"></i>
+        <h2 class="font-bn font-bold text-lg">গুরুত্বপূর্ণ নিরাপত্তা নির্দেশনা — myGov</h2>
+      </div>
+
+      <div class="p-6 sm:p-8 font-bn text-navy space-y-4 text-sm sm:text-[15px] leading-relaxed">
+        <p class="font-semibold text-base">সম্মানিত নাগরিক,</p>
+        <p>
+          আপনার অ্যাকাউন্টের নিরাপত্তা আরও জোরদার করার লক্ষ্যে <strong>myGov</strong> নাগরিক লগইনে পূর্বের পাসওয়ার্ডের পরিবর্তে একটি শক্তিশালী হালনাগাদ পাসওয়ার্ড পলিসি কার্যকর করা হয়েছে।
+        </p>
+        <p class="font-semibold text-navy-royal">নতুন পলিসি অনুযায়ী পাসওয়ার্ড নির্ধারণের ক্ষেত্রে নিম্নোক্ত শর্তাবলি অনুসরণ করা বাধ্যতামূলকঃ</p>
+        <ul class="list-disc pl-6 space-y-1.5 text-gray-700">
+          <li>পাসওয়ার্ড ন্যূনতম ৮ (আট) ডিজিটের হতে হবে</li>
+          <li>কমপক্ষে যেকোনো একটি বড় হাতের ইংরেজি অক্ষর (A–Z)</li>
+          <li>কমপক্ষে যেকোনো একটি ছোট হাতের ইংরেজি অক্ষর (a–z)</li>
+          <li>কমপক্ষে যেকোনো একটি সংখ্যা (0–9)</li>
+          <li>কমপক্ষে যেকোনো একটি বিশেষ চিহ্ন (@, #, $, %, &amp;, *)</li>
+        </ul>
+        <p class="text-gray-700">
+          অনুগ্রহপূর্বক উপরোক্ত নির্দেশনা অনুযায়ী আপনার পাসওয়ার্ড হালনাগাদ করুন। নিরাপদ ও শক্তিশালী পাসওয়ার্ড ব্যবহার আপনার ব্যক্তিগত তথ্য সুরক্ষায় সহায়ক।
+        </p>
+
+        <div class="pt-3 text-right">
+          <button onclick="closeModal()"
+                  class="px-6 py-2 rounded-full bg-navy text-gold font-bold text-xs sm:text-sm hover:bg-navy-light transition cursor-pointer shadow">
+            বুঝেছি, বন্ধ করুন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER WITH OFFICIAL LOGO & MYGOV ACTIONS -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.webp" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-gold transition">myGov</h2>
+            <span class="text-[10px] font-bold bg-gold/20 text-gold border border-gold/40 px-2 py-0.5 rounded-full">Bangladesh</span>
+          </div>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">এক ঠিকানায় সরকারি সেবা • গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="#help" class="px-3 py-1.5 rounded-lg bg-navy-light/70 border border-white/10 text-beige hover:text-gold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-headset text-gold"></i> Help desk
+        </a>
+        <a href="https://www.mygov.bd/login" target="_blank" rel="noopener"
+           class="px-3.5 py-1.5 rounded-lg border border-gold/70 text-gold hover:bg-gold hover:text-navy font-semibold transition">
+          Citizen Login
+        </a>
+        <a href="https://www.mygov.bd/login" target="_blank" rel="noopener"
+           class="px-3.5 py-1.5 rounded-lg border border-white/25 text-beige hover:bg-white/10 font-semibold transition">
+          Govt. Officer Login
+        </a>
+        <a href="https://www.mygov.bd/registration" target="_blank" rel="noopener"
+           class="px-4 py-1.5 rounded-lg bg-gold text-navy hover:bg-gold-light font-bold transition shadow">
+          Registration
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVBAR (ALL PAGES DIRECTLY LINKED) -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="national-portal.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="bangla-ai-tools.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="mygov.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">myGov</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SEARCH BANNER -->
+  <section class="relative bg-gradient-to-b from-navy via-navy-light to-navy text-white overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-semibold mb-4">
+        <i class="fa-solid fa-landmark"></i> Unified Citizen Service Portal
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        Government Services in One Address
+      </h1>
+      <p class="font-bn text-beige/85 text-sm sm:text-base mt-2.5">
+        এক ঠিকানায় সকল সরকারি সেবা খুঁজুন, আবেদন করুন এবং আবেদনের সর্বশেষ অবস্থা জানুন
+      </p>
+
+      <!-- Search Box -->
+      <div class="mt-8 bg-white rounded-2xl p-2 shadow-2xl border-2 border-gold/60 flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
+        <div class="flex-1 flex items-center gap-3 px-3">
+          <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+          <input id="service-search" type="text" placeholder="Search for Services (e.g., Certificate, DC Office, Finance)..."
+                 class="w-full py-2.5 text-sm text-navy outline-none placeholder:text-gray-400" />
+        </div>
+        <button onclick="filterServices()"
+                class="px-7 py-2.5 rounded-xl bg-navy text-gold font-bold text-sm hover:bg-navy-royal transition cursor-pointer shadow">
+          Search
+        </button>
+      </div>
+
+      <div class="mt-5">
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener"
+           class="text-gold hover:text-gold-light text-xs sm:text-sm font-semibold underline underline-offset-4">
+          <i class="fa-solid fa-file-circle-check mr-1.5"></i>Check status of your application
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- FILTER TABS & 7 SERVICE CARDS -->
+    <section>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+        <button onclick="selectCategory('sector', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy text-gold border border-gold shadow cursor-pointer transition">Sector-based Services</button>
+        <button onclick="selectCategory('ministry', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">Ministry/Office-based Services</button>
+        <button onclick="selectCategory('recipients', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">Service Recipients</button>
+        <button onclick="selectCategory('ticketing', this)" class="tab-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">E-Ticketing</button>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-navy/10 text-navy flex items-center justify-center text-2xl mb-4 border border-gold/30">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Services of the Office of The Deputy Commissioner</h3>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-4 border border-emerald-200">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Certificate Attestation of Citizens Going Abroad</h3>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-4 border border-amber-200">
+            <i class="fa-solid fa-file-shield"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Certificates, Attestations, Non-Objections and Permits</h3>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center text-2xl mb-4 border border-green-200">
+            <i class="fa-solid fa-wheat-awn"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Agriculture, fisheries and livestock related</h3>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-2xl mb-4 border border-sky-200">
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Finance and Banks</h3>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-4 border border-indigo-200">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Internal (Government Officers-Employees)</h3>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener" class="service-card bg-white rounded-2xl border border-beige p-6 text-center flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-beige-light text-navy flex items-center justify-center text-2xl mb-4 border border-gold/40">
+            <i class="fa-solid fa-ellipsis"></i>
+          </div>
+          <h3 class="font-bold text-sm text-navy leading-snug">Others</h3>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAVOURITE SERVICES -->
+    <section class="bg-white rounded-2xl border border-beige p-8 text-center shadow-sm">
+      <h2 class="font-serif text-2xl font-bold text-navy mb-2">Favourite Services</h2>
+      <p class="text-xs sm:text-sm text-gray-500">
+        <i class="fa-regular fa-star text-gold mr-1"></i> The recommendation service is currently inaccessible. Please log in to bookmark your favourite services.
+      </p>
+    </section>
+
+    <!-- TUTORIALS SECTION (3 REAL YOUTUBE VIDEOS FROM SCREENSHOTS) -->
+    <section>
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Tutorial</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">Step-by-step video guides for using myGov services</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Video 1 -->
+        <div class="bg-white rounded-2xl border border-beige overflow-hidden shadow-md hover:border-gold transition">
+          <div class="aspect-video w-full bg-navy-dark">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/94wjzJ4RKaI"
+                    title="Application for certificate verification of students going abroad"
+                    frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-navy leading-snug">Application for certificate verification of students going abroad</h3>
+            <p class="text-[11px] text-gray-500 mt-1.5"><i class="fa-regular fa-clock mr-1 text-gold-dark"></i> June 2025</p>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="bg-white rounded-2xl border border-beige overflow-hidden shadow-md hover:border-gold transition">
+          <div class="aspect-video w-full bg-navy-dark">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/nOl48Zd0gxk"
+                    title="Application process for citizen services of the District Commissioner's Office"
+                    frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-navy leading-snug">Application process for citizen services of the District Commissioner's Office</h3>
+            <p class="text-[11px] text-gray-500 mt-1.5"><i class="fa-regular fa-clock mr-1 text-gold-dark"></i> June 2025</p>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="bg-white rounded-2xl border border-beige overflow-hidden shadow-md hover:border-gold transition">
+          <div class="aspect-video w-full bg-navy-dark">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/BYoq8Anhs1o"
+                    title="MyGov Registration"
+                    frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-sm text-navy leading-snug">MyGov Registration</h3>
+            <p class="text-[11px] text-gray-500 mt-1.5"><i class="fa-regular fa-clock mr-1 text-gold-dark"></i> June 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://www.youtube.com/@myGovBangladesh" target="_blank" rel="noopener"
+           class="inline-block px-7 py-2.5 rounded-full bg-navy text-gold font-bold text-xs sm:text-sm hover:bg-navy-royal transition shadow">
+          View All Tutorials
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQS SECTION -->
+    <section id="help" class="max-w-4xl mx-auto w-full">
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">FAQs</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">Frequently asked questions about myGov accounts and profiles</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 (Open by default) -->
+        <div class="faq-item open bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>How to register in MyGov?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <div class="pb-5 space-y-2.5 border-t border-beige/60 pt-3">
+              <p>First, visit the <strong>www.mygov.bd</strong> portal or open the myGov app. From the myGov homepage, click on the “Registration” button to access the registration page. Then enter your name in English and mobile number, and click on the “Register” button. A 6-digit OTP will be sent to your mobile phone via text message. Enter the OTP to verify and set your password according to the new policy.</p>
+              <p>It is also possible to register using your email by selecting the “Email” option, entering your name, email, country code, and mobile number, and completing OTP verification.</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>At least 8 characters long</li>
+                <li>At least one uppercase English letter (A–Z)</li>
+                <li>At least one lowercase English letter (a–z)</li>
+                <li>At least one number (0–9)</li>
+                <li>At least one special character (@, #, $, %, &amp;, *)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>How can a myGov profile be verified?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p class="pb-5 border-t border-beige/60 pt-3">Log in to your myGov dashboard, go to Profile Verification, and submit your National ID (NID) number or Birth Registration number along with date of birth for instant verification through the Election Commission database.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>What information/documents can be stored in the myGov profile?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p class="pb-5 border-t border-beige/60 pt-3">You can store your NID copy, educational certificates, passport, trade license, birth registration certificate, photographs, digital signature, and other official documents securely in your personal cabinet.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>How can documents be stored in the myGov profile?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p class="pb-5 border-t border-beige/60 pt-3">After logging in, navigate to the “My Documents” or “Cabinet” section, select the document category, upload a clear PDF/JPG scan, and save it for future applications.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>What are the benefits of the information and documents stored in the myGov profile?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p class="pb-5 border-t border-beige/60 pt-3">Stored information auto-fills government application forms, eliminates repeated document uploads, and allows faster digital verification across participating ministries and DC offices.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item bg-white rounded-xl border border-beige shadow-sm overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base text-navy hover:bg-beige-light/50 transition cursor-pointer">
+            <span>Is a myGov account mandatory to access government services?</span>
+            <i class="faq-icon fa-solid fa-chevron-down text-gold-dark text-xs transition-transform"></i>
+          </button>
+          <div class="faq-content px-6 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p class="pb-5 border-t border-beige/60 pt-3">While public information is accessible without login, creating a myGov account is required to submit online applications, make digital payments, and track your application status.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://www.mygov.bd" target="_blank" rel="noopener"
+           class="inline-block px-7 py-2.5 rounded-full bg-navy text-gold font-bold text-xs sm:text-sm hover:bg-navy-royal transition shadow">
+          View All FAQs
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-6 border-t-4 border-gold/70 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-beige/80">
+      © 2026 All Rights Reserved to <span class="text-gold font-semibold">mygov.bd</span> &amp; <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function closeModal() {
+      document.getElementById('policy-modal').classList.add('hidden');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function selectCategory(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+        b.classList.add('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+      });
+      btn.classList.add('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+      btn.classList.remove('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+    }
+
+    function filterServices() {
+      const query = document.getElementById('service-search').value.toLowerCase();
+      document.querySelectorAll('#services-grid .service-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
