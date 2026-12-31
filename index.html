@@ -142,14 +142,30 @@
     </div>
     <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(22,31,51,0.58) 0%, rgba(31,42,68,0.28) 50%, rgba(198,167,94,0.18) 100%);"></div>
 
-    <!-- Top Brand Logo Inside Hero -->
+    <!-- Top Brand Logo Inside Hero (Official Bangladesh Seal) -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-full bg-white p-1 shadow-lg flex items-center justify-center ring-2 ring-gold/70">
-          <svg viewBox="0 0 100 100" class="w-full h-full">
-            <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#006A4E" stroke-width="5"/>
-            <circle cx="50" cy="50" r="32" fill="#D62728"/>
-            <path d="M50 28 C44 40, 42 52, 48 64 L54 70 L58 60 C60 48, 56 36, 50 28 Z" fill="#F4C430"/>
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0">
+          <!-- Official Government Seal of Bangladesh (Clean SVG) -->
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#006A4E" stroke-width="4"/>
+            <circle cx="60" cy="60" r="42" fill="#FFFFFF" stroke="#006A4E" stroke-width="1.5"/>
+            <!-- 4 Decorative Stars -->
+            <circle cx="14" cy="60" r="2.2" fill="#D62728"/>
+            <circle cx="106" cy="60" r="2.2" fill="#D62728"/>
+            <circle cx="60" cy="14" r="2.2" fill="#D62728"/>
+            <circle cx="60" cy="106" r="2.2" fill="#D62728"/>
+            <!-- Curved Text Representation -->
+            <text font-size="9" font-weight="700" fill="#006A4E" text-anchor="middle" font-family="Hind Siliguri, sans-serif">
+              <textPath href="#topArc" startOffset="50%">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</textPath>
+            </text>
+            <defs>
+              <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+            </defs>
+            <!-- Center Red Circle -->
+            <circle cx="60" cy="60" r="32" fill="#E32636"/>
+            <!-- Golden Map of Bangladesh -->
+            <path d="M55,34 C58,34 61,37 61,40 C61,42 64,43 66,45 C68,47 69,50 67,53 C69,55 72,56 73,59 C74,62 71,65 69,67 C68,70 67,73 65,76 C64,79 62,82 60,82 C58,82 58,79 57,76 C55,74 52,73 50,71 C48,69 49,66 51,64 C49,61 46,59 47,55 C48,51 50,49 52,47 C51,44 50,41 51,38 C52,35 53,34 55,34 Z" fill="#F4C430"/>
           </svg>
         </div>
         <div>
@@ -204,17 +220,21 @@
   <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-14">
-        <div class="hidden md:flex items-center gap-1 lg:gap-2 overflow-x-auto no-scrollbar">
-          <a href="#" onclick="setActiveNav(this)" class="nav-link active px-4 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap">Home</a>
-          <a href="#stats" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
-          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
-          <a href="#portals" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
-          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
-          <a href="#gallery" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Foreign Investment</a>
-          <a href="#footer" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
-          <a href="#footer" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap flex items-center gap-1">
-            More <i class="fa-solid fa-chevron-down text-[10px]"></i>
+        <div class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+          <!-- Home Icon -->
+          <a href="index.html" onclick="setActiveNav(this)" title="Home"
+             class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-white hover:bg-navy-light transition whitespace-nowrap flex items-center justify-center">
+            <i class="fa-solid fa-house"></i>
           </a>
+          <a href="#stats" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+          <a href="#portals" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+          <a href="#gallery" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Foreign Investment</a>
+          <a href="#footer" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+          <a href="#portals" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+          <a href="#services" onclick="setActiveNav(this)" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
         </div>
 
         <div class="md:hidden flex items-center justify-between w-full">
@@ -226,17 +246,21 @@
       </div>
 
       <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
-        <a href="#" class="block px-4 py-2 rounded-lg bg-gold text-navy font-bold text-sm">Home</a>
+        <a href="index.html" class="block px-4 py-2 rounded-lg bg-gold text-navy font-bold text-sm"><i class="fa-solid fa-house mr-1.5"></i> Home</a>
         <a href="#stats" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">About Bangladesh</a>
         <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">e-Services</a>
         <a href="#portals" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Service Sectors</a>
         <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Trade &amp; Business</a>
-        <a href="#gallery" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Photo Gallery</a>
+        <a href="#gallery" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Foreign Investment</a>
+        <a href="#footer" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Law &amp; Policy</a>
+        <a href="#portals" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">National Portal</a>
+        <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Bangla AI Tools</a>
+        <a href="#services" class="block px-4 py-2 rounded-lg text-beige hover:bg-navy-light text-sm">Office Creation Application Form</a>
       </div>
     </div>
   </nav>
 
-  <!-- ==================== 4. QUICK PROMO BANNER STRIP (Refined + Heritage & e-Passport) ==================== -->
+  <!-- ==================== 4. QUICK PROMO BANNER STRIP ==================== -->
   <section class="bg-navy-dark py-4 border-b border-gold/30 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center">
       <button onclick="scrollPromo(-1)" aria-label="Scroll left"
