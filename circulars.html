@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>৫০০০+ সার্কুলার — Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .circular-row {
+      transition: all 0.2s ease;
+    }
+    .circular-row:hover {
+      background-color: #FBF9F5;
+      border-color: #C6A75E;
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.webp" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR (ALL PAGES DIRECTLY LINKED) -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="national-portal.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="bangla-ai-tools.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="mygov.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">myGov</a>
+        <a href="circulars.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">Circulars</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+    <!-- HERO BANNER WITH SEARCH BAR -->
+    <div class="bg-navy text-white rounded-2xl p-6 sm:p-10 shadow-xl border-b-4 border-gold text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-bn font-semibold mb-3">
+        <i class="fa-solid fa-folder-open"></i> সরকারি প্রজ্ঞাপন ও নীতিমালা আর্কাইভ
+      </div>
+      <h1 class="font-bn text-3xl sm:text-4xl font-bold text-white">৫০০০+ সরকারি সার্কুলার ও প্রজ্ঞাপন</h1>
+      <p class="font-bn text-beige/80 text-xs sm:text-sm mt-2">মন্ত্রণালয়, অধিদপ্তর ও বিভিন্ন দপ্তরের সর্বশেষ সার্কুলার, আদেশ ও নিয়োগ বিজ্ঞপ্তি খুঁজুন</p>
+
+      <!-- Search Input -->
+      <div class="mt-7 bg-white rounded-2xl p-2 shadow-lg border-2 border-gold/50 flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
+        <div class="flex-1 flex items-center gap-3 px-3">
+          <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+          <input id="circular-search" oninput="filterCirculars()" type="text"
+                 placeholder="সার্কুলারের বিষয়, মন্ত্রণালয় বা সাল লিখুন..."
+                 class="w-full py-2 text-sm font-bn text-navy outline-none placeholder:text-gray-400" />
+        </div>
+        <button onclick="filterCirculars()"
+                class="px-7 py-2 rounded-xl bg-navy text-gold font-bn font-bold text-sm hover:bg-navy-royal transition cursor-pointer">
+          খুঁজুন
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setFilter('all', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bn font-bold bg-navy text-gold border border-gold shadow cursor-pointer">সকল (All)</button>
+        <button onclick="setFilter('recruitment', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer">নিয়োগ বিজ্ঞপ্তি</button>
+        <button onclick="setFilter('policy', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer">নীতিমালা ও প্রজ্ঞাপন</button>
+        <button onclick="setFilter('order', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer">অফিস আদেশ</button>
+      </div>
+      <span id="result-count" class="text-xs font-bn font-semibold text-gray-500">মোট ৬টি প্রদর্শিত হচ্ছে</span>
+    </div>
+
+    <!-- CIRCULARS LIST -->
+    <div id="circular-list" class="space-y-3.5">
+
+      <!-- Item 1 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="policy">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-gold/25 text-navy">নীতিমালা ও প্রজ্ঞাপন</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>২৮ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">জাতীয় তথ্য বাতায়ন হালনাগাদ ও রক্ষণাবেক্ষণ সংক্রান্ত নতুন নির্দেশিকা ২০২৬</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">মন্ত্রিপরিষদ বিভাগ ও তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="recruitment">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-emerald-100 text-emerald-800">নিয়োগ বিজ্ঞপ্তি</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>২২ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">সহকারী পরিচালক (আইসিটি) ও বিভিন্ন কারিগরি পদে নিয়োগ বিজ্ঞপ্তি</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">বাংলাদেশ কম্পিউটার কাউন্সিল (বিসিসি)</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="order">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-sky-100 text-sky-800">অফিস আদেশ</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>১৫ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">সকল সরকারি দপ্তরে ই-নথি ও ডিজিটাল সেবা বাধ্যতামূলককরণ সংক্রান্ত অফিস আদেশ</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">জনপ্রশাসন মন্ত্রণালয়</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="policy">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-gold/25 text-navy">নীতিমালা ও প্রজ্ঞাপন</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>১০ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">সরকারি কর্মচারীদের সাইবার নিরাপত্তা ও পাসওয়ার্ড পলিসি হালনাগাদ প্রজ্ঞাপন</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="order">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-sky-100 text-sky-800">অফিস আদেশ</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>০৫ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">২০২৭ সালের সরকারি ছুটির তালিকা প্রকাশ সংক্রান্ত প্রজ্ঞাপন</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">জনপ্রশাসন মন্ত্রণালয়</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="circular-row bg-white rounded-xl border border-beige p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-cat="recruitment">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bn font-bold bg-emerald-100 text-emerald-800">নিয়োগ বিজ্ঞপ্তি</span>
+              <span class="text-[11px] font-bn text-gray-500"><i class="fa-regular fa-clock mr-1"></i>০১ ডিসেম্বর ২০২৬</span>
+            </div>
+            <h3 class="font-bn font-bold text-sm sm:text-base text-navy">উপজেলা পর্যায়ের বিভিন্ন দপ্তরে শূন্য পদে জনবল নিয়োগ বিজ্ঞপ্তি</h3>
+            <p class="font-bn text-xs text-gray-500 mt-0.5">স্থানীয় সরকার বিভাগ</p>
+          </div>
+        </div>
+        <a href="#" class="px-4 py-2 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-royal transition whitespace-nowrap self-start sm:self-center">
+          <i class="fa-solid fa-download mr-1.5"></i>ডাউনলোড
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- HERITAGE ILLUSTRATION STRIP -->
+  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
+      <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
+           class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
+      <img src="assets/images/footer-monument.webp" alt="National Martyrs Memorial of Bangladesh"
+           class="w-44 sm:w-72 lg:w-80 h-auto object-contain -mb-1 select-none pointer-events-none" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left text-[11px] text-beige/80">
+        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+      </div>
+      <div class="bg-white rounded-xl px-3 py-1.5 shadow inline-block">
+        <img src="assets/images/partners-logos.webp" alt="a2i, Cabinet Division, ICT Division, UNDP"
+             class="h-10 sm:h-12 w-auto object-contain" />
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    let activeFilter = 'all';
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+        b.classList.add('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+      });
+      btn.classList.add('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+      btn.classList.remove('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+      filterCirculars();
+    }
+
+    function filterCirculars() {
+      const q = document.getElementById('circular-search').value.toLowerCase();
+      let count = 0;
+      document.querySelectorAll('#circular-list .circular-row').forEach(row => {
+        const matchCat = activeFilter === 'all' || row.dataset.cat === activeFilter;
+        const matchText = row.innerText.toLowerCase().includes(q);
+        if (matchCat && matchText) {
+          row.style.display = 'flex';
+          count++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      document.getElementById('result-count').innerText = `মোট ${count}টি প্রদর্শিত হচ্ছে`;
+    }
+  </script>
+</body>
+</html>
