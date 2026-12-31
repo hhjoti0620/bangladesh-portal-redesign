@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ঐতিহ্য ও সংস্কৃতি — Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .heritage-card {
+      transition: all 0.25s ease;
+    }
+    .heritage-card:hover {
+      transform: translateY(-5px);
+      border-color: #C6A75E;
+      box-shadow: 0 18px 34px -10px rgba(31, 42, 68, 0.22);
+    }
+    .heritage-card:hover .card-img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.webp" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="heritage-culture.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">ঐতিহ্য ও সংস্কৃতি</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="relative bg-gradient-to-br from-navy-dark via-navy to-navy-royal text-white overflow-hidden border-b-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center relative z-10">
+      <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-bn font-semibold mb-4">
+        <i class="fa-solid fa-landmark-dome"></i> শিকড়, ইতিহাস ও ইউনেস্কো ঐতিহ্য
+      </span>
+      <h1 class="font-bn text-3xl sm:text-5xl font-bold text-white tracking-tight">ঐতিহ্য ও সংস্কৃতি</h1>
+      <p class="font-bn text-beige/85 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+        হাজার বছরের পুরনো প্রত্নতাত্ত্বিক নিদর্শন, বিলুপ্তপ্রায় প্রাচীন শহর, মরমী সংগীত এবং বিশ্বস্বীকৃত বাঙালি লোকশিল্পের অনন্য ভান্ডার ঘুরে দেখুন।
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+    <!-- FILTER TABS -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <button onclick="filterHeritage('all', this)" class="h-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bn font-bold bg-navy text-gold border border-gold shadow cursor-pointer transition">সবগুলো</button>
+      <button onclick="filterHeritage('architecture', this)" class="h-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">প্রত্নতাত্ত্বিক স্থাপত্য</button>
+      <button onclick="filterHeritage('unesco', this)" class="h-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">ইউনেস্কো স্বীকৃত</button>
+      <button onclick="filterHeritage('folk', this)" class="h-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bn font-semibold bg-white text-navy border border-beige hover:border-gold cursor-pointer transition">লোকশিল্প ও সংগীত</button>
+    </div>
+
+    <!-- HERITAGE CARDS GRID -->
+    <div id="heritage-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Card 1: Somapura Mahavihara (Paharpur) -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="unesco architecture">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Somapura_Mahavihara_Paharpur.jpg/1024px-Somapura_Mahavihara_Paharpur.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Paharpur+Buddhist+Vihara'"
+               alt="সোমপুর মহাবিহার, পাহাড়পুর"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-navy text-[11px] font-bn font-bold shadow">
+            <i class="fa-solid fa-award mr-1"></i>ইউনেস্কো ঐতিহ্য
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-location-dot mr-1"></i>নওগাঁ • ৮ম শতক</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">সোমপুর মহাবিহার (পাহাড়পুর)</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            পাল বংশের রাজা ধর্মপালের আমলে নির্মিত এই বিহার হিমালয়ের দক্ষিণে অন্যতম বৃহৎ বৌদ্ধ বিহার। এর পোড়ামাটির ফলক (টেরাকোটা) প্রাচীন বাংলার সমাজ ও শিল্পকলার জীবন্ত দলিল।
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 2: Panam Nagar -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="architecture">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Panam_Nagar_Sonargaon.jpg/1024px-Panam_Nagar_Sonargaon.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Panam+Nagar'"
+               alt="পানাম নগর, সোনারগাঁও"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy text-gold border border-gold/50 text-[11px] font-bn font-bold shadow">
+            প্রাচীন বাণিজ্য নগরী
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-location-dot mr-1"></i>সোনারগাঁও, নারায়ণগঞ্জ</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">পানাম নগর</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            একই সরলরেখায় দাঁড়িয়ে থাকা ৫২টি পরিত্যক্ত ঐতিহাসিক ভবনের এক বিস্ময়কর নগরী। প্রাচীন বাংলার মসলিন বাণিজ্য ও ঔপনিবেশিক স্থাপত্যশৈলীর এক অনন্য নিদর্শন।
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 3: Sixty Dome Mosque -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="unesco architecture">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sixty_Dome_Mosque_Bagerhat.jpg/1024px-Sixty_Dome_Mosque_Bagerhat.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Sixty+Dome+Mosque'"
+               alt="ষাট গম্বুজ মসজিদ, বাগেরহাট"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-navy text-[11px] font-bn font-bold shadow">
+            <i class="fa-solid fa-award mr-1"></i>ইউনেস্কো ঐতিহ্য
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-location-dot mr-1"></i>বাগেরহাট • ১৫শ শতক</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">ষাট গম্বুজ মসজিদ</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            হযরত খান জাহান আলীর নির্মিত এই মসজিদে ৬০টি স্তম্ভের ওপর মোট ৮১টি গম্বুজ রয়েছে। সুলতানি আমলের স্থাপত্য ও ইটের কারুকাজের সেরা উদাহরণ হিসেবে এটি বিশ্বজুড়ে সমাদৃত।
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 4: Jamdani Weaving -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="unesco folk">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Jamdani_saree.jpg/1024px-Jamdani_saree.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Jamdani+Weaving'"
+               alt="জামদানি বুনন শিল্প"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-navy text-[11px] font-bn font-bold shadow">
+            <i class="fa-solid fa-award mr-1"></i>অপরিমেয় ঐতিহ্য
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-location-dot mr-1"></i>রূপগঞ্জ ও সোনারগাঁও</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">জামদানি বুনন শিল্প</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            কোনো নকশা বা কাগজে আঁকা ছাড়াই তাঁতিদের স্মৃতিশক্তি দিয়ে হাতে বোনা এই ঐতিহ্যবাহী বস্ত্র ২০১৩ সালে ইউনেস্কোর অপরিমেয় সাংস্কৃতিক ঐতিহ্যের স্বীকৃতি পায়।
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 5: Baul Songs & Philosophy -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="unesco folk">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Baul_singer_in_Bangladesh.jpg/1024px-Baul_singer_in_Bangladesh.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Baul+Music'"
+               alt="বাউল গান ও দর্শন"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy text-gold border border-gold/50 text-[11px] font-bn font-bold shadow">
+            মরমী লোকসংগীত
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-music mr-1"></i>কুষ্টিয়া ও সমগ্র বাংলা</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">বাউল গান ও মরমী দর্শন</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            একতারা ও দোতারার সুরে লালন সাঁইসহ সাধকদের মানবতাবাদী দর্শন বাংলার নিজস্ব আধ্যাত্মিক ঐতিহ্য। ইউনেস্কো একে মানবতার মৌখিক ও অপরিমেয় ঐতিহ্য হিসেবে তালিকাভুক্ত করেছে।
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 6: Mangal Shobhajatra -->
+      <article class="heritage-card bg-white rounded-2xl border border-beige overflow-hidden shadow-md flex flex-col" data-cat="unesco folk">
+        <div class="relative h-56 overflow-hidden bg-navy-dark">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Mangal_Shobhajatra.jpg/1024px-Mangal_Shobhajatra.jpg"
+               onerror="this.src='https://placehold.co/800x500/1F2A44/C6A75E?text=Mangal+Shobhajatra'"
+               alt="মঙ্গল শোভাযাত্রা"
+               class="card-img w-full h-full object-cover transition duration-500" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-navy text-[11px] font-bn font-bold shadow">
+            <i class="fa-solid fa-award mr-1"></i>ইউনেস্কো ঐতিহ্য
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-[11px] font-bn font-semibold text-gold-dark mb-1"><i class="fa-solid fa-calendar-day mr-1"></i>পহেলা বৈশাখ • ঢাকা</p>
+          <h3 class="font-bn text-xl font-bold text-navy mb-2">মঙ্গল শোভাযাত্রা</h3>
+          <p class="font-bn text-sm text-gray-600 leading-relaxed flex-1">
+            বাংলা নববর্ষে অশুভকে বিদায় ও মঙ্গল কামনায় আয়োজিত এই রঙিন শোভাযাত্রা বাঙালির অসাম্প্রদায়িক ও সার্বজনীন উৎসবের প্রতীক হিসেবে বিশ্ব ঐতিহ্যের অংশ।
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- QUICK QUOTE STRIP -->
+    <div class="bg-navy text-white rounded-2xl p-8 border-l-4 border-gold shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="font-bn text-xl sm:text-2xl font-bold text-gold">“বাংলার ঐতিহ্য মানেই হাজার বছরের মানবিকতা ও শিল্পের মেলবন্ধন”</h2>
+        <p class="font-bn text-beige/80 text-xs sm:text-sm mt-1">আরও প্রত্নতাত্ত্বিক নিদর্শন ও সংস্কৃতি সম্পর্কে জানতে বাংলাদেশ প্রত্নতত্ত্ব অধিদপ্তরের পোর্টাল দেখুন।</p>
+      </div>
+      <a href="https://archaeology.gov.bd" target="_blank" rel="noopener"
+         class="px-6 py-2.5 rounded-full bg-gold text-navy font-bn font-bold text-xs sm:text-sm hover:bg-gold-light transition whitespace-nowrap shadow">
+        প্রত্নতত্ত্ব অধিদপ্তর <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- HERITAGE ILLUSTRATION STRIP -->
+  <div class="bg-beige-light pt-4 border-b-2 border-[#006A4E]/40 overflow-hidden mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between">
+      <img src="assets/images/footer-trees.webp" alt="Green Trees of Bangladesh"
+           class="w-40 sm:w-64 lg:w-72 h-auto object-contain -mb-1 select-none pointer-events-none" />
+      <img src="assets/images/footer-monument.webp" alt="National Martyrs Memorial of Bangladesh"
+           class="w-44 sm:w-72 lg:w-80 h-auto object-contain -mb-1 select-none pointer-events-none" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left text-[11px] text-beige/80">
+        © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+      </div>
+      <div class="bg-white rounded-xl px-3 py-1.5 shadow inline-block">
+        <img src="assets/images/partners-logos.webp" alt="a2i, Cabinet Division, ICT Division, UNDP"
+             class="h-10 sm:h-12 w-auto object-contain" />
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function filterHeritage(cat, btn) {
+      document.querySelectorAll('.h-tab').forEach(b => {
+        b.classList.remove('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+        b.classList.add('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+      });
+      btn.classList.add('bg-navy', 'text-gold', 'border-gold', 'font-bold', 'shadow');
+      btn.classList.remove('bg-white', 'text-navy', 'border-beige', 'font-semibold');
+
+      document.querySelectorAll('#heritage-grid .heritage-card').forEach(card => {
+        const cats = card.dataset.cat || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
