@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Bangladesh — Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .dir-item {
+      transition: all 0.2s ease;
+    }
+    .dir-item:hover {
+      background-color: #F6F1E7;
+      border-color: #C6A75E;
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.png" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">About Bangladesh</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="index.html#portals" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="index.html#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="index.html#portals" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT: ABOUT BANGLADESH DIRECTORY -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Page Title Banner -->
+    <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 shadow-xl border-b-4 border-gold mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs text-gold font-semibold uppercase tracking-widest mb-1">
+          <a href="index.html" class="hover:underline">Home</a> <span class="mx-1.5 text-beige/40">/</span> About Bangladesh
+        </div>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white">About Bangladesh</h1>
+        <p class="text-beige/80 text-xs sm:text-sm mt-1.5">Official state offices, parliamentary links, statistics, tourism, and national resources</p>
+      </div>
+      <div class="w-16 h-16 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold text-3xl shrink-0">
+        <i class="fa-solid fa-landmark-flag"></i>
+      </div>
+    </div>
+
+    <!-- 2-Column Directory Card (Exact items from screenshot) -->
+    <div class="bg-white rounded-2xl shadow-lg border border-beige overflow-hidden">
+      <div class="bg-beige-light px-6 py-4 border-b border-beige flex items-center justify-between">
+        <h2 class="font-bold text-navy text-base sm:text-lg flex items-center gap-2">
+          <i class="fa-solid fa-compass text-gold-dark"></i> State &amp; National Directory
+        </h2>
+        <span class="text-xs font-semibold bg-navy text-gold px-3 py-1 rounded-full">11 Sections</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-beige/80">
+        
+        <!-- LEFT COLUMN (4 items matching screenshot) -->
+        <div class="p-4 sm:p-6 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-dark px-2 mb-2">Constitutional &amp; Executive Offices</p>
+
+          <a href="https://bangabhaban.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3.5 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center text-base shrink-0 group-hover:bg-gold group-hover:text-navy transition">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-navy">President's Office</h3>
+                <p class="text-[11px] text-gray-500">Bangabhaban — Office of the President</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://pmo.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3.5 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center text-base shrink-0 group-hover:bg-gold group-hover:text-navy transition">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-navy">The Prime Minister's Office</h3>
+                <p class="text-[11px] text-gray-500">Official portal of the Prime Minister's Office</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://parliament.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3.5 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center text-base shrink-0 group-hover:bg-gold group-hover:text-navy transition">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-navy">National Parliament</h3>
+                <p class="text-[11px] text-gray-500">Bangladesh Jatiya Sangsad</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://cabinet.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3.5 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center text-base shrink-0 group-hover:bg-gold group-hover:text-navy transition">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-navy">Cabinet Division</h3>
+                <p class="text-[11px] text-gray-500">Administration &amp; policy coordination</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+        </div>
+
+        <!-- RIGHT COLUMN (7 items matching screenshot) -->
+        <div class="p-4 sm:p-6 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-dark px-2 mb-2">Statistics, Tourism &amp; National Data</p>
+
+          <a href="index.html#portals"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-sitemap"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Directorates and Other Offices</h3>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://bbs.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-chart-column"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Statistics of Bangladesh</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://tourismboard.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-umbrella-beach"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Bangladesh Tourism Board</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://parjatan.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-hotel"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Bangladesh Parjatan Corporation</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://bdlaws.minlaw.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Codes of Bangladesh</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://bbs.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-map-pin"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">Bangladesh GEO Code</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+
+          <a href="https://mof.gov.bd" target="_blank" rel="noopener"
+             class="dir-item flex items-center justify-between p-3 rounded-xl border border-beige/70 group">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-beige-light text-navy flex items-center justify-center text-sm shrink-0 group-hover:bg-navy group-hover:text-gold transition">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+              <h3 class="font-bold text-sm text-navy">National Budget</h3>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-navy"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-6 border-t-4 border-gold/70 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-beige/75">
+      © 2026 All Rights Reserved to <span class="text-gold font-semibold">bangladesh.gov.bd</span> (National Portal)
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>
