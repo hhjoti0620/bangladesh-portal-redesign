@@ -488,43 +488,43 @@
         </div>
       </div>
 
-      <!-- Photo Grid (6 Columns - Exact Same Position) -->
+      <!-- Photo Grid (6 Columns - Exact Names Matching Assets) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="gallery-grid">
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-nafakhum.webp" alt="Nafakhum Falls" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 1.webp" alt="Nafakhum Falls" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Nafakhum Falls</div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-harvest.webp" alt="Golden Harvest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 2.webp" alt="Golden Harvest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Golden Harvest</div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-village.webp" alt="Winter Morning" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 3.webp" alt="Winter Morning" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Winter Morning</div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-coxsbazar.webp" alt="Cox's Bazar Beach" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 4.webp" alt="Cox's Bazar Beach" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
           <div class="p-2.5 text-center text-xs font-bold text-navy">Cox's Bazar Beach</div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-sundarbans.webp" alt="Sundarbans Forest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 5.webp" alt="Nouka Baich" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Sundarbans Forest</div>
+          <div class="p-2.5 text-center text-xs font-bold text-navy">Nouka Baich</div>
         </div>
         <div class="bg-white rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-1 transition">
           <div class="h-28 overflow-hidden">
-            <img src="assets/images/gallery-noukabaich.webp" alt="Nouka Baich" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <img src="assets/images/photo gallery 6.webp" alt="Sundarbans Forest" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
           </div>
-          <div class="p-2.5 text-center text-xs font-bold text-navy">Nouka Baich</div>
+          <div class="p-2.5 text-center text-xs font-bold text-navy">Sundarbans Forest</div>
         </div>
       </div>
 
@@ -713,7 +713,7 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // 3. Dynamic Auto-Sliding Hero Banner (fixed titles for slide-3 & slide-4)
+    // 3. Dynamic Auto-Sliding Hero Banner
     const heroSlides = [
       {
         bg: 'assets/images/hero-3d.webp',
@@ -815,7 +815,6 @@
       } else {
         videoBox.classList.add('hidden');
         photoGrid.classList.remove('hidden');
-        // Video বন্ধ করার জন্য iframe রিলোড করা হচ্ছে
         iframe.src = iframe.src;
       }
     }
