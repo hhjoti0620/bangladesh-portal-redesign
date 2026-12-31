@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla AI Tools — bangla.gov.bd | Bangladesh National Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F2A44',
+              dark: '#161F33',
+              light: '#2A3B61',
+              royal: '#254278'
+            },
+            beige: {
+              DEFAULT: '#E8DCC8',
+              light: '#F6F1E7',
+              soft: '#EFE7D8'
+            },
+            gold: {
+              DEFAULT: '#C6A75E',
+              light: '#D8BD7C',
+              dark: '#A98B44'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            bn: ['"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F2A44;
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link.active {
+      background-color: #C6A75E;
+      color: #1F2A44 !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(198, 167, 94, 0.35);
+    }
+    .tool-row {
+      transition: all 0.2s ease;
+    }
+    .tool-row:hover {
+      border-color: #C6A75E;
+      background-color: #FBF9F5;
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-navy-dark text-beige text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-regular fa-calendar mr-1.5 text-gold"></i><span id="current-date">Loading date...</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-gold hover:underline font-semibold">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI HEADER WITH OFFICIAL LOGO -->
+  <header class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg flex items-center justify-center ring-2 ring-gold/80 shrink-0 overflow-hidden">
+          <img src="assets/images/bd-logo.png" alt="Government of the People's Republic of Bangladesh"
+               class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-gold transition">Bangladesh National Portal</h2>
+          <p class="text-[11px] font-bn text-beige/90 -mt-0.5">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-navy shadow-xl border-b-2 border-gold/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 h-14 overflow-x-auto no-scrollbar py-1">
+        <a href="index.html" title="Home"
+           class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="about-bangladesh.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">About Bangladesh</a>
+        <a href="e-services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">e-Services</a>
+        <a href="service-sectors.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Service Sectors</a>
+        <a href="trade-business.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Trade &amp; Business</a>
+        <a href="gallery.html" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Photo Gallery</a>
+        <a href="index.html#footer" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Law &amp; Policy</a>
+        <a href="national-portal.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">National Portal</a>
+        <a href="bangla-ai-tools.html" class="nav-link active px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition whitespace-nowrap">Bangla AI Tools</a>
+        <a href="index.html#services" class="nav-link px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium text-beige hover:bg-gold/20 hover:text-gold transition whitespace-nowrap">Office Creation Application Form</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT: BANGLA AI TOOLS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Top Brand Header + 8 Stat Cards Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN (4 cols): Brand Card + 3 Featured App Cards -->
+      <div class="lg:col-span-4 space-y-5">
+        <!-- Brand Hero Card -->
+        <div class="bg-navy text-white rounded-2xl p-6 shadow-xl border-b-4 border-gold text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gold/20 border border-gold/50 flex items-center justify-center mb-3">
+            <span class="font-bn text-3xl font-bold text-gold">বাং</span>
+          </div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white">bangla.gov.bd</h1>
+          <p class="font-bn text-xs text-beige/85 mt-1">এআই, বাংলা কম্পিউটিং ও ইনক্লুসিভ টেকনোলজি</p>
+
+          <div class="mt-5 bg-navy-light/80 rounded-xl p-5 border border-white/10">
+            <div class="font-bn text-5xl font-bold text-gold leading-none mb-2">অ</div>
+            <p class="font-bn text-sm font-semibold text-white">বাংলা কম্পিউটিংয়ের জন্য টুলস ও পলিসি</p>
+          </div>
+        </div>
+
+        <!-- Featured 1: কলম -->
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-beige hover:border-gold transition">
+          <div class="flex items-start gap-3 mb-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div>
+              <h3 class="font-bn font-bold text-navy text-base">কলম - বাংলা লেখার সহকারী</h3>
+              <span class="font-bn text-[11px] font-semibold text-gold-dark">উইন্ডোজ অ্যাপ</span>
+            </div>
+          </div>
+          <p class="font-bn text-xs text-gray-600 leading-relaxed mb-4">
+            কলম বাংলাকে প্রাধান্য দেওয়া একটি এআই লেখার সহকারী। লেখা নির্বাচন করে বানান ও ভাষা সংশোধন করা এবং নতুন লেখা তৈরি করা যায়।
+          </p>
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-navy text-gold text-xs font-bn font-bold hover:bg-navy-light transition">
+            <i class="fa-solid fa-download"></i> ডাউনলোড (১৩৯)
+          </a>
+        </div>
+
+        <!-- Featured 2: পূর্ণ আইফোন/আইপ্যাড কিবোর্ড -->
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-beige hover:border-gold transition">
+          <div class="flex items-start gap-3 mb-2">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-keyboard"></i>
+            </div>
+            <div>
+              <h3 class="font-bn font-bold text-navy text-base">পূর্ণ আইফোন/আইপ্যাড কিবোর্ড</h3>
+              <span class="font-bn text-[11px] font-semibold text-gold-dark">আইওএস অ্যাপ</span>
+            </div>
+          </div>
+          <p class="font-bn text-xs text-gray-600 leading-relaxed mb-4">
+            পূর্ণ হলো একটি সার্বজনীন কিবোর্ড। এতে বাংলা, ইংরেজি, চাকমা, সাঁওতালীসহ বাংলাদেশের ইউনিকোড সাপোর্টেড প্রায় সকল ভাষার লেআউট দেয়া আছে।
+          </p>
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-navy-royal text-white text-xs font-bn font-bold hover:bg-navy transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> ভিজিট
+          </a>
+        </div>
+
+        <!-- Featured 3: কাগজ এআই -->
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-beige hover:border-gold transition">
+          <div class="flex items-start gap-3 mb-2">
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h3 class="font-bn font-bold text-navy text-base">কাগজ এআই - রাইটিং অ্যাসিস্ট্যান্ট</h3>
+              <span class="font-bn text-[11px] font-semibold text-gold-dark">ওয়েব অ্যাপ</span>
+            </div>
+          </div>
+          <p class="font-bn text-xs text-gray-600 leading-relaxed mb-4">
+            বাংলা অল-ইন-ওয়ান এআই রাইটিং অ্যাসিস্ট্যান্ট যাতে ওসিআর, এসটিটি, টিটিএস, এআই মডেল যুক্ত আছে।
+          </p>
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-navy-royal text-white text-xs font-bn font-bold hover:bg-navy transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> ভিজিট
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (8 cols): 8 Stat Tiles + Tools List -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 8 Stat Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-cloud text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">১০ সার্ভিস</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-layer-group text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">২০ অ্যাপ্লিকেশন</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-font text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">৪ ফন্ট</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-screwdriver-wrench text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">৪ টুল</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-book-open text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">৩ পাবলিকেশন</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-database text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">১৪ ডেটাসেট</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-terminal text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">৩ প্ল্যাটফর্ম</div>
+          </div>
+          <div class="bg-white border border-beige rounded-xl p-4 text-center shadow-sm hover:border-gold transition">
+            <i class="fa-solid fa-brain text-navy-royal text-xl mb-1.5"></i>
+            <div class="font-bn font-bold text-navy text-sm">১৩ মডেল</div>
+          </div>
+        </div>
+
+        <!-- Tools List (Exact items from screenshots) -->
+        <div class="bg-white rounded-2xl shadow-lg border border-beige p-5 sm:p-6 space-y-3">
+          <h2 class="font-bn font-bold text-lg text-navy border-b border-beige pb-3 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-microchip text-gold-dark"></i> সকল বাংলা এআই টুলস ও অ্যাপ্লিকেশন
+          </h2>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-spell-check"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">সঠিক ব্যাকরণ ওয়ার্ড অ্যাড-ইন</h3>
+                <p class="font-bn text-[11px] text-gray-500">উইন্ডোজ অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-right-left"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">রূপান্তর — অফলাইন বাংলা ফন্ট কনভার্টার</h3>
+                <p class="font-bn text-[11px] text-gray-500">উইন্ডোজ অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-yellow-50 text-yellow-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-braille"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">বাংলা ব্রেইল ইঞ্জিন</h3>
+                <p class="font-bn text-[11px] text-gray-500">উইন্ডোজ অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-word"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">যথাশব্দ ওয়ার্ড অ্যাড-ইন</h3>
+                <p class="font-bn text-[11px] text-gray-500">উইন্ডোজ অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-check-double"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">সঠিক - বাংলা স্পেল চেকার</h3>
+                <p class="font-bn text-[11px] text-gray-500">ওয়েব অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-globe text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">জিজ্ঞাসা এআই - সরকারি সেবা সহকারী</h3>
+                <p class="font-bn text-[11px] text-gray-500">ওয়েব অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-globe text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-android"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">পূর্ণ অ্যান্ড্রয়েড কিবোর্ড</h3>
+                <p class="font-bn text-[11px] text-gray-500">অ্যান্ড্রয়েড অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-hands"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">ইশারা - সাইন ল্যাঙ্গুয়েজ রিডার</h3>
+                <p class="font-bn text-[11px] text-gray-500">ওয়েব অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-globe text-xs text-gray-400"></i>
+          </a>
+
+          <a href="https://bangla.gov.bd" target="_blank" rel="noopener" class="tool-row flex items-center justify-between p-3.5 rounded-xl border border-beige/70">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-database"></i></div>
+              <div>
+                <h3 class="font-bn font-bold text-sm text-navy">ন্যাশনাল করপাস</h3>
+                <p class="font-bn text-[11px] text-gray-500">ওয়েব অ্যাপ</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-globe text-xs text-gray-400"></i>
+          </a>
+        </div>
+
+        <!-- Platform Badges Row -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <span class="px-4 py-2 rounded-full bg-white border border-beige text-xs font-bn font-semibold text-navy shadow-sm"><i class="fa-brands fa-google-play text-emerald-600 mr-1.5"></i>গুগল প্লে</span>
+          <span class="px-4 py-2 rounded-full bg-white border border-beige text-xs font-bn font-semibold text-navy shadow-sm"><i class="fa-brands fa-app-store-ios text-blue-600 mr-1.5"></i>অ্যাপ স্টোর</span>
+          <span class="px-4 py-2 rounded-full bg-white border border-beige text-xs font-bn font-semibold text-navy shadow-sm"><i class="fa-solid fa-face-smile text-amber-500 mr-1.5"></i>হাগিংফেস</span>
+          <span class="px-4 py-2 rounded-full bg-white border border-beige text-xs font-bn font-semibold text-navy shadow-sm"><i class="fa-brands fa-chrome text-sky-600 mr-1.5"></i>ক্রোম স্টোর</span>
+          <span class="px-4 py-2 rounded-full bg-white border border-beige text-xs font-bn font-semibold text-navy shadow-sm"><i class="fa-brands fa-firefox-browser text-orange-600 mr-1.5"></i>ফায়ারফক্স অ্যাড-অন</span>
+        </div>
+
+        <!-- Bottom Support Pills (BRAINLAB + Live WhatsApp) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+          <div class="px-6 py-3 rounded-full bg-gold text-navy font-bold shadow-md flex items-center gap-3">
+            <i class="fa-solid fa-brain text-xl"></i>
+            <div class="leading-tight">
+              <div class="text-sm font-extrabold">BRAINLAB</div>
+              <div class="font-bn text-[10px]">রিসার্চ ও ইনোভেশন সেন্টার</div>
+            </div>
+          </div>
+          <a href="tel:01734212121" class="px-6 py-3 rounded-full bg-emerald-600 text-white font-bold shadow-md flex items-center gap-3 hover:bg-emerald-700 transition">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <div class="leading-tight">
+              <div class="text-sm font-extrabold">০১৭৩৪২১২১২১</div>
+              <div class="font-bn text-[10px]">লাইভ হোয়াটসঅ্যাপ সাপোর্ট</div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-beige py-6 border-t-4 border-gold/70 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] font-bn text-beige/80 space-y-1">
+      <p>পরিকল্পনা ও বাস্তবায়নে: <span class="text-gold font-semibold">গবেষণা ও উন্নয়নের মাধ্যমে তথ্যপ্রযুক্তিতে বাংলা ভাষা সমৃদ্ধকরণ প্রকল্প</span></p>
+      <p>ই-১৪/এক্স, আইসিটি টাওয়ার, আগারগাঁও, ঢাকা-১২০৭ • support@bangla.gov.bd • © ২০২৫-২০২৬ বিসিসি - আইসিটি ডিভিশন</p>
+    </div>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('current-date').innerText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>
